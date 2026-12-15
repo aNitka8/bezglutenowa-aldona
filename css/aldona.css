@@ -1,0 +1,12 @@
+/* Bezglutenowa Aldona: firmowy turkus i kratka (style.css to baza z Kuchni Home Projekt) */
+html[data-mode] { --top: #1c6f7a; --primary: #1c6f7a; --hero1: #1c6f7a; --hero2: #0b4f58; }
+html[data-mode="light"] { --surface2: #e3eceb; --line: #d3dcd8; --text: #1b2e29; --muted: #4d605a; }
+.logo { display: block; line-height: 1.1; color: #fff; text-decoration: none; margin-right: auto; }
+.logo .a1 { font-size: 1.3rem; font-weight: 800; }
+.logo .a2 { font-family: "CaveatLocal", "Caveat", "Segoe Script", cursive; font-size: 2.1rem; font-weight: 700; color: #f2b705; }
+.logo .a3 { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: #d5f1ee; }
+.choice, .choice .ctext { background-color: transparent; }
+.choice { background: #0b4f58; }
+.verdict.warn { background: #fff1c2; color: #5c4300; border-radius: 14px; padding: .8rem 1rem; font-weight: 800; }
+.waiter p { font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
+@media (max-width: 380px) { .logo .a1 { font-size: 1.1rem; } .logo .a2 { font-size: 1.8rem; } }

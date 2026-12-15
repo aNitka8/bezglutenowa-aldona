@@ -1,0 +1,230 @@
+/* Weganin i witarianin – wygląd */
+:root {
+  --bg: #f1f6f1; --surface: #ffffff; --surface2: #e4efe5; --text: #14261b; --muted: #4f6455; --line: #d3e2d5;
+  --primary: #2e7d4f; --primary-ink: #fff; --top: #1f5a3a; --accent: #f2b705; --bad: #b3361f; --bad-bg: #fbe7e3; --ok: #1d7a44; --ok-bg: #e0f3e7;
+  --shadow: 0 2px 10px rgba(20, 38, 27, .08); --hero1: #3d9a63; --hero2: #2e7d4f;
+  --font: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+[data-diet="raw"] {
+  --bg: #fdf4ea; --surface: #fffdf9; --surface2: #f8e6d0; --line: #f0d9bd; --primary: #d9651b; --top: #a8450c; --hero1: #f2994a; --hero2: #e07a24; --text: #2b1a0c; --muted: #6b523b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; font-size: 16px; transition: background .3s; }
+main { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 6.5rem; }
+h1 { font-size: 1.6rem; margin: .4rem 0 .6rem; line-height: 1.2; }
+h2 { font-size: 1.15rem; margin: 1.2rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+.muted { color: var(--muted); }
+small { color: var(--muted); }
+a { color: inherit; }
+
+.top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; background: var(--top); color: #fff; transition: background .3s; }
+.logo { text-decoration: none; color: #fff; display: flex; align-items: baseline; gap: .35rem; font-weight: 800; }
+.logo .l1 { font-size: 1.4rem; color: #bff0cf; }
+.logo .l2 { font-size: .9rem; opacity: .85; }
+.logo .l3 { font-size: 1.4rem; color: #ffd9a8; }
+.switch { display: flex; background: rgba(0,0,0,.25); border-radius: 999px; padding: 3px; margin-left: auto; }
+.switch button { border: 0; background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: .85rem; padding: .35rem .75rem; border-radius: 999px; cursor: pointer; }
+.switch button.on { background: #fff; color: var(--top); }
+
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabs a { flex: 1; text-align: center; text-decoration: none; padding: .45rem 0 .5rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.tabs a span { display: block; font-size: 1.3rem; line-height: 1.3; }
+.tabs a.on { color: var(--primary); }
+
+.hero { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; border-radius: 20px; padding: 1.3rem; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero .big { font-size: 3rem; line-height: 1; }
+.hero h1 { margin: .3rem 0; font-size: 2rem; }
+.hero p { margin: 0; font-size: 1.05rem; }
+
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1rem 0; }
+.qtile { display: flex; flex-direction: column; gap: .1rem; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .9rem; box-shadow: var(--shadow); }
+.qtile .qi { font-size: 1.8rem; }
+.qtile b { font-size: 1rem; }
+
+.rcard { display: flex; align-items: center; gap: .8rem; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .7rem .9rem; margin-bottom: .6rem; box-shadow: var(--shadow); }
+.rico { font-size: 2rem; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--surface2); flex: none; }
+.rbody { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.rfav { color: var(--accent); font-size: 1.3rem; }
+.rhead { display: flex; align-items: center; gap: .8rem; }
+.rbig { font-size: 2.8rem; }
+.back { display: inline-block; margin: .2rem 0 .5rem; color: var(--primary); text-decoration: none; font-weight: 700; }
+
+.inp { width: 100%; font: inherit; padding: .7rem .9rem; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); }
+.inp:focus { outline: none; border-color: var(--primary); }
+textarea.inp { resize: vertical; margin-bottom: .7rem; }
+.chips { display: flex; gap: .4rem; overflow-x: auto; padding: .6rem 0; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; cursor: pointer; }
+.chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 14px; padding: .75rem 1.1rem; background: var(--primary); color: #fff; cursor: pointer; margin: .4rem .4rem .4rem 0; }
+.btn.ghost { background: var(--surface2); color: var(--text); }
+.btn.block { display: block; width: 100%; margin-right: 0; }
+.row { display: flex; flex-wrap: wrap; }
+
+.ing, .steps { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .8rem 1rem .8rem 2rem; margin: 0 0 .8rem; }
+.ing li, .steps li { margin: .3rem 0; }
+.steps { padding-left: 2.2rem; }
+
+.addrow { display: flex; gap: .5rem; align-items: center; margin-bottom: .6rem; }
+.addrow .btn { margin: 0; }
+.shop { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.shop li { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .5rem .8rem; margin-bottom: .4rem; }
+.shop label { display: flex; gap: .6rem; align-items: center; flex: 1; cursor: pointer; }
+.shop input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--primary); }
+.shop li.done span { text-decoration: line-through; color: var(--muted); }
+.shop .x { border: 0; background: transparent; font-size: 1.1rem; color: var(--muted); cursor: pointer; padding: .3rem .5rem; }
+
+.verdict { font-weight: 800; font-size: 1.1rem; padding: .8rem 1rem; border-radius: 14px; margin: .8rem 0; }
+.verdict.ok { background: var(--ok-bg); color: var(--ok); }
+.verdict.no { background: var(--bad-bg); color: var(--bad); }
+.bad { margin: 0; padding-left: 1.2rem; }
+
+.kcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .2rem 1rem .8rem; margin-bottom: .8rem; box-shadow: var(--shadow); }
+.kcard ul { margin: 0; padding-left: 1.2rem; }
+.kcard li { margin: .3rem 0; }
+
+.foot { color: var(--muted); font-size: .8rem; text-align: center; margin: 1.5rem 0 0; }
+.toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: #14261b; color: #fff; padding: .6rem 1rem; border-radius: 999px; z-index: 30; font-weight: 700; }
+@media (max-width: 480px) { .top { padding: .5rem .8rem; } .logo .l1, .logo .l3 { font-size: 1.15rem; } .switch button { padding: .35rem .6rem; font-size: .8rem; } }
+
+/* ===== v0.2: wybór diety, zdjęcia ===== */
+.center { text-align: center; }
+.choices { display: grid; gap: 1rem; margin: 1rem 0; }
+.choice { position: relative; display: block; width: 100%; min-height: 220px; border: 0; padding: 0; border-radius: 24px; overflow: hidden; cursor: pointer; text-align: left; color: #fff; font: inherit; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.choice.vegan { background: linear-gradient(135deg, #3d9a63, #1f5a3a); }
+.choice.raw { background: linear-gradient(135deg, #f2994a, #b8520f); }
+.choice .cphoto { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; transition: transform .4s; }
+.choice:hover .cphoto { transform: scale(1.05); }
+.choice .cshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.6)); }
+.choice .ctext { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: .25rem; min-height: 220px; padding: 1.2rem; }
+.choice .cico { font-size: 2.4rem; line-height: 1; }
+.choice b { font-size: 1.9rem; }
+.choice small { color: #fff; font-size: .95rem; opacity: .95; max-width: 34em; }
+.choice em { font-style: normal; font-weight: 800; margin-top: .3rem; }
+@media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
+.rimg { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; background: var(--surface2); }
+.photo { margin: .3rem 0 .8rem; }
+.photo img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; display: block; box-shadow: var(--shadow); }
+.photo figcaption { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+
+/* ===== v0.3: wegetarianin i frutarianin ===== */
+[data-diet="veg"] { --bg: #eef3fa; --surface: #fbfdff; --surface2: #dde8f6; --line: #cbdaf0; --primary: #2f6fb3; --top: #1f4f86; --hero1: #4a8fd4; --hero2: #2f6fb3; --text: #14212e; --muted: #4a5d72; }
+[data-diet="fruit"] { --bg: #fdf0f3; --surface: #fffafb; --surface2: #f9dde5; --line: #f2cad6; --primary: #c2385a; --top: #8f2342; --hero1: #e0668a; --hero2: #c2385a; --text: #2b1219; --muted: #6e4a55; }
+.choice.veg { background: linear-gradient(135deg, #4a8fd4, #1f4f86); }
+.choice.fruit { background: linear-gradient(135deg, #e0668a, #8f2342); }
+.choice { min-height: 190px; } .choice .ctext { min-height: 190px; }
+.switch { max-width: 100%; }
+.switch button em { font-style: normal; }
+@media (max-width: 640px) { .switch button em { display: none; } .switch button { padding: .35rem .55rem; font-size: 1.1rem; } .switch button.on em { display: inline; font-size: .8rem; } }
+@media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
+
+/* ===== v0.5: plan, lodówka, własne przepisy, tryb ciemny, instalacja ===== */
+.modebtn { border: 0; background: rgba(0,0,0,.25); color: #fff; border-radius: 50%; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; }
+.top { gap: .4rem; } .logo { margin-right: auto; }
+.tabs a { font-size: .66rem; } .tabs a span { font-size: 1.2rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+.stepper { display: inline-flex; align-items: center; gap: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .5rem; font-weight: 700; }
+.stepper button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--primary); color: #fff; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+.nutri { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.alerg { background: #fff4d6; color: #5c4300; border-radius: 12px; padding: .5rem .8rem; font-size: .9rem; margin: .4rem 0; }
+.sel { margin: .3rem 0; }
+.btn.lnk { display: inline-block; text-decoration: none; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .1rem 1rem .8rem; margin-bottom: .6rem; }
+.prow { display: flex; justify-content: space-between; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.prow a { text-decoration: none; font-weight: 700; }
+.prow .x { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+.hit { display: block; margin: -.3rem 0 .6rem .9rem; color: var(--primary); font-weight: 700; }
+.inst { background: var(--surface); border: 2px dashed var(--line); border-radius: 18px; padding: .9rem 1rem; margin: 1rem 0; }
+.inst p { margin: .3rem 0; color: var(--muted); }
+html[data-mode="dark"] { --bg: #1d2421; --surface: #2a3330; --surface2: #36413d; --line: #46524d; --text: #eef3f0; --muted: #b3c1ba; }
+html[data-mode="dark"] .alerg { background: #4a3d10; color: #ffe9a8; }
+html[data-mode="dark"] .stepper button, html[data-mode="dark"] .btn { color: #fff; }
+@media (max-width: 480px) { .modebtn { width: 32px; height: 32px; } .logo .l1, .logo .l3 { font-size: 1rem; } .logo .l2 { display: none; } }
+@media print { .top, .tabs, .btn, .row, .addrow, .back, .modebtn, .toast, .stepper button { display: none !important; } body { background: #fff; } .photo img { max-height: 200px; } }
+
+/* v0.5.1: logo „Kuchnia HOME PROJEKT” */
+.logo { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: .45rem; align-items: baseline; }
+.logo .l1, .logo .l2, .logo .l3 { display: none; }
+.logo .k1 { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2.1rem; line-height: 1; color: #ffd54a; grid-row: 1; }
+.logo .k2 { font-weight: 800; letter-spacing: .14em; font-size: 1.05rem; color: #fff; grid-row: 1; }
+.logo .k3 { grid-column: 1 / -1; font-size: .72rem; letter-spacing: .08em; color: #bff0cf; opacity: .95; margin-top: -.1rem; }
+@media (max-width: 480px) { .logo .k1 { font-size: 1.8rem; } .logo .k2 { font-size: .9rem; letter-spacing: .1em; } .logo .k3 { font-size: .66rem; } }
+@media (max-width: 380px) { .logo .k1 { font-size: 1.55rem; } .logo .k2 { font-size: .78rem; letter-spacing: .06em; } .logo { column-gap: .3rem; } .switch { margin-left: auto; } }
+
+/* v0.5.2: Kuchnia – zielona, Home – firmowa żółta (jak w apce do angielskiego), PROJEKT – biała */
+.logo { grid-template-columns: auto auto auto; }
+.logo .k1 { color: #7dec9f; }
+.logo .k1b { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2.1rem; line-height: 1; color: var(--accent, #f2b705); grid-row: 1; }
+.logo .k2 { font-size: .95rem; letter-spacing: .16em; }
+@media (max-width: 480px) { .logo .k1, .logo .k1b { font-size: 1.7rem; } .logo .k2 { font-size: .8rem; letter-spacing: .12em; } }
+@media (max-width: 380px) { .logo .k1, .logo .k1b { font-size: 1.45rem; } .logo .k2 { font-size: .7rem; letter-spacing: .08em; } .logo { column-gap: .25rem; } }
+@media (max-width: 380px) { .top { padding: .5rem .55rem; gap: .25rem; } .logo .k1, .logo .k1b { font-size: 1.35rem; } .logo .k2 { letter-spacing: .05em; } }
+
+/* ===== v0.6: kompaktowy wybór diet, wyraźne ostrzeżenie, witaminy ===== */
+.choices { grid-template-columns: 1fr 1fr !important; gap: .6rem; margin: .6rem 0; }
+.choice { min-height: 118px; border-radius: 18px; }
+.choice .ctext { min-height: 118px; padding: .7rem .8rem; gap: .1rem; }
+.choice .cico { font-size: 1.6rem; }
+.choice b { font-size: 1.25rem; }
+.choice small { display: none; }
+.choice em { font-size: .8rem; margin-top: .1rem; }
+@media (min-width: 640px) { .choice, .choice .ctext { min-height: 160px; } .choice small { display: block; font-size: .85rem; } .choice b { font-size: 1.5rem; } }
+h1.center { margin: .2rem 0; font-size: 1.4rem; } p.center { margin: 0 0 .3rem; }
+.disc { background: #fff4d6; border: 2px solid #e0a800; color: #4a3500; border-radius: 16px; padding: .8rem 1rem; margin: 1.2rem 0 .5rem; font-size: .92rem; }
+.disc p { margin: .2rem 0; }
+.disc .open { font-weight: 800; text-align: center; margin-top: .5rem; }
+html[data-mode="dark"] .disc { background: #4a3d10; border-color: #c99700; color: #ffe9a8; }
+.vit { background: var(--surface2); border-radius: 12px; padding: .5rem .8rem; font-size: .9rem; margin: .4rem 0; }
+.vit small { color: var(--muted); }
+.src { padding-left: 1.2rem; font-size: .9rem; } .src a { color: var(--primary); }
+
+/* v0.6.1: łagodniejsza ramka informacyjna */
+.disc { background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: .7rem 1rem; font-size: .88rem; }
+html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--line); color: var(--text); }
+.disc .open { color: var(--primary); }
+
+/* v0.6.2: wyróżnione hasło w czcionce jak „Home” */
+.discwrap { margin: 1.4rem 0 .5rem; }
+.tagline { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2rem; line-height: 1.2; text-align: center; color: var(--primary); margin: .4rem 0 .8rem; font-weight: 700; }
+.discwrap .disc { margin: 0; }
+@media (max-width: 380px) { .tagline { font-size: 1.7rem; } }
+
+/* v0.6.3: hasło wielkimi literami, czytelne, na dole */
+.tagline { font-family: var(--font); font-size: 1.15rem; font-weight: 800; letter-spacing: .06em; line-height: 1.35; text-transform: uppercase; margin: 1.1rem 0 .4rem; }
+.discwrap .disc { margin-bottom: 0; }
+@media (max-width: 380px) { .tagline { font-size: 1rem; } }
+
+/* v0.6.4: czcionka Caveat wgrana do apki tylko dla hasła na dole (logo bez zmian) */
+@font-face { font-family: "CaveatLocal"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/caveat-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "CaveatLocal"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/caveat-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.tagline { font-family: "CaveatLocal", "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2.1rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; text-align: center; margin: 1.1rem 0 .4rem; }
+@media (max-width: 380px) { .tagline { font-size: 1.8rem; } }
+
+/* v0.7.0: białko, węglowodany, cukry, tłuszcz */
+.macro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.macro div { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 8px 2px; text-align: center; min-width: 0; }
+.macro b { display: block; font-size: 1.1rem; }
+.macro small { display: block; font-size: .7rem; color: var(--muted); }
+
+/* v0.7.1: podpis autorki */
+.sign { font-family: "CaveatLocal", "Caveat", "Segoe Script", cursive; font-size: 1.5rem; font-weight: 700; text-align: center; color: var(--muted); margin: 2px 0 14px; }
+
+/* v0.7.3: mniejsze hasło */
+.tagline { font-size: 1.65rem !important; }
+.choice .cshade { background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.78) 100%) !important; }
+.choice .ctext { text-shadow: 0 1px 4px rgba(0,0,0,.85); }
+.choice .cphoto { opacity: 1; }
+
+/* v0.7.4: ikonki w białych kółkach nad zdjęciem */
+.choice, .choice .ctext { min-height: 150px; }
+.choice .cico { align-self: flex-start; margin-bottom: auto; width: 2.9rem; height: 2.9rem; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 50%; font-size: 1.8rem; text-shadow: none; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+.choice .cshade { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100%) !important; }
+
+/* v0.8.0: firmowy turkus HOME PROJEKT w nagłówku i tło w kratkę jak na stronie firmowej */
+html[data-diet][data-mode] { --top: #1c6f7a; }
+html[data-mode="light"] { --bg: #eef0ed; }
+body { background-image: linear-gradient(rgba(28,111,122,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(28,111,122,.09) 1px, transparent 1px); background-size: 34px 34px; background-position: center top; }
+html[data-mode="dark"] body { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); }
+@media print { body { background-image: none; } }

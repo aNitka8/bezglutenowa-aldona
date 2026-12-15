@@ -5,3 +5,7 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - Nigdy nie commituj kluczy API ani haseł.
 - Repozytorium jest PRYWATNE (publiczne tylko na prośbę Anity).
 - Jeśli to aplikacja: firmowy turkus `#1c6f7a` w nagłówku i tło w kratkę `#eef0ed`, jak na stronie home-projekt.
+
+## Budowa
+- `js/data.js` przepisy, `js/facts.js` porady, słowniki glutenu, karta; `js/images.js` autorzy zdjęć; `js/app.js` widoki; `css/aldona.css` wygląd (na bazie `css/style.css`).
+- Po zmianie podbij `CACHE` w `sw.js`.
