@@ -40,3 +40,6 @@
 - Nagłówek: mniejsza, biała linia „Home PROJEKT · kuchnia bez glutenu” pod „Bezglutenowa Aldona”.
 
 - Projekt opublikowany pod publicznym linkiem.
+
+## v0.6.0
+- „Czytaj skład aparatem”: podgląd z aparatu w apce, odczyt składu na żywo i ostrzeżenie o glutenie (Tesseract.js, obraz zostaje w telefonie).

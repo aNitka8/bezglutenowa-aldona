@@ -34,3 +34,20 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .logo .h1 { font-size: 1.35rem; color: #fff; }
 .logo .h2 { font-size: .72rem; }
 .logo .h4 { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #fff; }
+
+/* v0.6.0: czytanie składu aparatem */
+.scanbtn { font-size: 1.15rem; padding: 1rem; }
+.scan { position: fixed; inset: 0; z-index: 100; background: #000; color: #fff; }
+.scan video { width: 100%; height: 100%; object-fit: cover; }
+.scan-frame { position: absolute; left: 5%; right: 5%; top: 14%; height: 38%; border: 3px solid #f2b705; border-radius: 14px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
+.scan-top { position: absolute; top: 0; left: 0; right: 0; padding: .9rem; text-align: center; font-weight: 800; text-shadow: 0 1px 4px #000; }
+.scan-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 44%; overflow: auto; padding: .8rem .8rem calc(.8rem + env(safe-area-inset-bottom)); background: rgba(10,30,33,.92); }
+.scan-verdict { border-radius: 14px; padding: .7rem; text-align: center; font-weight: 800; font-size: 1.15rem; }
+.scan-verdict.wait { background: #33474a; }
+.scan-verdict.no { background: #b3361f; font-size: 1.5rem; }
+.scan-verdict.warn { background: #fff1c2; color: #5c4300; }
+.scan-verdict.ok { background: #1d7a44; }
+.scan-found p { margin: .4rem 0; font-size: .9rem; }
+.scan-found .f-bad { font-size: 1.05rem; font-weight: 700; }
+.scan .row { justify-content: center; margin-top: .5rem; }
+.scan .btn.ghost { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }

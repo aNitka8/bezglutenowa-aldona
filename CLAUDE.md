@@ -10,3 +10,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/data.js` przepisy, `js/facts.js` porady, słowniki glutenu, karta; `js/images.js` autorzy zdjęć; `js/app.js` widoki; `css/aldona.css` wygląd (na bazie `css/style.css`).
 - Po zmianie podbij `CACHE` w `sw.js`.
 - `js/foods.js`: tabela produktów i gramatura przepisów. Nowy przepis wymaga wpisu w `WIW.grams`.
+- `js/scan.js`: odczyt składu aparatem; biblioteka z jsDelivr w stałej wersji z sumą kontrolną (SRI).

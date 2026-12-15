@@ -64,7 +64,7 @@
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
-        quick('🔍', 'Czy to ma gluten?', 'Sprawdź skład', '#/check'),
+        quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
         quick('💡', 'Porady', 'Zasady diety', '#/know'),
         quick('📇', 'Karta dla kelnera', 'PL · EN · DE · IT', '#/card'),
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
@@ -198,7 +198,7 @@
       n++;
       var trace = /może zawierać|śladow|ślady/.test(it);
       var labelled = /bezglutenow|bez (dodatku )?glutenu/.test(it);
-      if (labelled && !trace) return;
+      if (labelled && !trace && it.length < 60) return;
       var b = hit(WIW.bad, it);
       if (b) { (trace ? maybe : bad).push({ item: it, why: trace ? 'możliwe ślady: ' + b : b }); return; }
       var m = hit(WIW.maybe, it);
@@ -222,7 +222,10 @@
       if (r.maybe.length) add(out, h('h3', {}, 'Do sprawdzenia'), h('ul', { class: 'bad' }, r.maybe.map(li)));
       add(out, h('p', { class: 'muted' }, 'To tylko szukanie słów, nie gwarancja. Pewność daje oznaczenie „bezglutenowy” lub przekreślony kłos.'));
     }
-    put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Przepisz skład z opakowania, a ja wskażę podejrzane pozycje.'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
+    put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Skieruj aparat na skład, a przeczytam go na żywo.'),
+      h('button', { class: 'btn block scanbtn', onclick: function () { WIW.scan(analyze, function (t) { ta.value = t; run(); }); } }, '📷 Czytaj skład aparatem'),
+      h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
+      h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
   }
 
   /* ===== Porady i karta ===== */
