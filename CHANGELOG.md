@@ -25,3 +25,6 @@
 
 ## v0.3.2
 - Nagłówek: u góry „Bezglutenowa Aldona” jak wcześniej, pod spodem firmowe „Home PROJEKT”.
+
+## v0.3.3
+- Na dole strony głównej podpis „stworzone przez: aNitka ;)”.

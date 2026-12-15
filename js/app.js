@@ -70,7 +70,8 @@
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
         quick('🛒', 'Zakupy', S.shop.filter(function (x) { return !x.done; }).length + ' do kupienia', '#/shop')),
       h('h2', {}, 'Przepis na dziś'), recipeCard(day),
-      installCard(), disclaimer());
+      installCard(), disclaimer(),
+      h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
 
   /* ===== Przepisy ===== */
