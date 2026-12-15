@@ -35,3 +35,6 @@
 ## v0.5.0
 - 82 nowe przepisy, razem 123.
 - „Czy to ma gluten?” nie zgłasza już napisu „bez dodatku glutenu”.
+
+## v0.5.1
+- Nagłówek: mniejsza, biała linia „Home PROJEKT · kuchnia bez glutenu” pod „Bezglutenowa Aldona”.

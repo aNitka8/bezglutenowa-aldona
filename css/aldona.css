@@ -28,3 +28,9 @@ summary { cursor: pointer; font-weight: 800; }
 /* v0.4.0: wzór w tle zamiast kratki */
 body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); background-size: 240px 240px; }
 @media print { body { background-image: none !important; } }
+
+/* v0.5.1: mniejsza, biała druga linia nagłówka */
+.logo .a3 { white-space: nowrap; }
+.logo .h1 { font-size: 1.35rem; color: #fff; }
+.logo .h2 { font-size: .72rem; }
+.logo .h4 { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #fff; }
