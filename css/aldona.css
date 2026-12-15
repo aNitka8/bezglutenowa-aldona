@@ -51,3 +51,12 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .scan-found .f-bad { font-size: 1.05rem; font-weight: 700; }
 .scan .row { justify-content: center; margin-top: .5rem; }
 .scan .btn.ghost { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
+
+/* v0.7.0: kod kreskowy */
+.scan-frame.bars { height: 22%; top: 14%; }
+.scan-panel .addrow .inp { flex: 1; min-width: 0; color: #000; background: #fff; }
+.scan-found .f-text { font-size: .75rem; opacity: .85; }
+.scan-panel { max-height: 54%; }
+.scan-panel { max-height: 60%; }
+.scan-panel .row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; position: sticky; bottom: 0; background: inherit; }
+.scan-panel .row .btn { flex: 1; width: auto; margin: 0; padding: 8px 6px; font-size: .8rem; }

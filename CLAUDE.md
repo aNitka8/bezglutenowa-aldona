@@ -11,3 +11,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - Po zmianie podbij `CACHE` w `sw.js`.
 - `js/foods.js`: tabela produktów i gramatura przepisów. Nowy przepis wymaga wpisu w `WIW.grams`.
 - `js/scan.js`: odczyt składu aparatem; biblioteka z jsDelivr w stałej wersji z sumą kontrolną (SRI).
+- `js/barcode.js`: kod kreskowy (@zxing/browser 0.1.5 z SRI) + Open Food Facts (limit 15 zapytań/min). Zielony wynik tylko przy oznaczeniu „bez glutenu”.

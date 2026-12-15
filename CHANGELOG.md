@@ -43,3 +43,6 @@
 
 ## v0.6.0
 - „Czytaj skład aparatem”: podgląd z aparatu w apce, odczyt składu na żywo i ostrzeżenie o glutenie (Tesseract.js, obraz zostaje w telefonie).
+
+## v0.7.0
+- „Skanuj kod kreskowy”: odczyt kodu aparatem i sprawdzenie produktu w bazie Open Food Facts; można też wpisać numer.

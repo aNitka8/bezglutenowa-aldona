@@ -1,0 +1,113 @@
+/* Kod kreskowy: aparat odczytuje numer, a skład i alergeny pochodzą z bazy Open Food Facts.
+   Czytnik: @zxing/browser (pobierany przy pierwszym użyciu). Do bazy wysyłany jest tylko numer kodu. */
+window.WIW = window.WIW || {};
+(function () {
+  var LIB = 'https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js';
+  var SRI = 'sha384-ylLhng89kD62+PVK1cjm4rAYg69zDlGrbbSfAE2Eb8Xqf8RoAQCMcRoUXZh7pAPC';
+  var API = 'https://world.openfoodfacts.org/api/v2/product/';
+  var FIELDS = '?fields=product_name,product_name_pl,brands,ingredients_text_pl,ingredients_text,allergens_tags,traces_tags,labels_tags';
+  var close = null;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function loadLib() {
+    if (window.ZXingBrowser) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = LIB; s.integrity = SRI; s.crossOrigin = 'anonymous';
+      s.onload = ok; s.onerror = function () { s.remove(); no(new Error('lib')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ocena produktu z bazy; zielony tylko przy oznaczeniu „bez glutenu” */
+  WIW.judge = function (p, analyze) {
+    var has = function (list, tag) { return (list || []).indexOf(tag) >= 0; };
+    var pl = (p.ingredients_text_pl || '').trim(), any = pl || (p.ingredients_text || '').trim();
+    var res = any ? analyze(any.replace(/_/g, '')) : { bad: [], maybe: [] };
+    var labelled = has(p.labels_tags, 'en:no-gluten') || has(p.labels_tags, 'en:gluten-free');
+    var out = { text: any, bad: res.bad, maybe: res.maybe };
+    if (has(p.allergens_tags, 'en:gluten') || (res.bad.length && !labelled)) { out.kind = 'no'; out.msg = '⛔ ZAWIERA GLUTEN'; }
+    else if (has(p.traces_tags, 'en:gluten')) { out.kind = 'warn'; out.msg = '⚠️ Może zawierać śladowe ilości glutenu'; }
+    else if (labelled && !res.bad.length) { out.kind = 'ok'; out.msg = '✅ Bezglutenowy w bazie. Sprawdź znaczek na opakowaniu.'; }
+    else if (!any) { out.kind = 'warn'; out.msg = '⚠️ Baza nie ma składu. Przeczytaj etykietę aparatem.'; }
+    else if (!pl) { out.kind = 'warn'; out.msg = '⚠️ Skład w bazie jest w obcym języku. Sprawdź etykietę.'; }
+    else { out.kind = 'warn'; out.msg = '⚠️ W bazie nie widać glutenu, ale brak oznaczenia. Sprawdź etykietę.'; }
+    return out;
+  };
+
+  /* analyze: z zakładki „Ma gluten?”; label(): przejście do czytania etykiety */
+  WIW.barcode = function (analyze, label) {
+    if (close) return;
+    var box = el('div', 'scan'), video = el('video'), shade = el('div', 'scan-frame bars'), canvas = document.createElement('canvas');
+    var top = el('div', 'scan-top', 'Ustaw kod kreskowy w ramce'), panel = el('div', 'scan-panel');
+    var verdict = el('div', 'scan-verdict wait', 'Włączam aparat…'), info = el('div', 'scan-found');
+    var manual = el('div', 'addrow'), inp = el('input', 'inp'), go = el('button', 'btn', 'Sprawdź');
+    inp.type = 'text'; inp.inputMode = 'numeric'; inp.placeholder = 'albo wpisz numer spod kodu'; manual.append(inp, go);
+    var again = el('button', 'btn ghost', '↺ Następny produkt'), read = el('button', 'btn ghost', '📷 Czytaj skład'), x = el('button', 'btn ghost', '✕ Zamknij');
+    var row = el('div', 'row'); row.append(again, read, x);
+    video.muted = true; video.autoplay = true; video.setAttribute('playsinline', '');
+    panel.append(verdict, info, manual, row); box.append(video, shade, top, panel); document.body.appendChild(box);
+
+    var stream = null, reader = null, alive = true, busy = false, timer = null, req = 0;
+    function paint(kind, msg) { verdict.className = 'scan-verdict ' + kind; verdict.textContent = msg; }
+    function stop() {
+      alive = false; close = null; clearTimeout(timer);
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      box.remove(); window.removeEventListener('hashchange', stop);
+    }
+    close = stop; x.onclick = stop; window.addEventListener('hashchange', stop);
+    read.onclick = function () { stop(); label(); };
+    again.onclick = function () { req++; busy = false; info.textContent = ''; inp.value = ''; paint('wait', 'Szukam kodu…'); };
+    go.onclick = function () { var c = inp.value.replace(/\D/g, ''); if (c.length < 8) { paint('warn', 'Wpisz cały numer (8–13 cyfr).'); return; } lookup(c); };
+    inp.onkeydown = function (e) { if (e.key === 'Enter') go.onclick(); };
+
+    function lookup(code) {
+      var mine = ++req; busy = true; info.textContent = ''; paint('wait', 'Sprawdzam ' + code + '…');
+      if (navigator.vibrate) navigator.vibrate(80);
+      fetch(API + encodeURIComponent(code) + '.json' + FIELDS).then(function (r) {
+        if (r.status === 404) return { status: 0 };
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        if (!alive || mine !== req) return;
+        if (!d.product || d.status === 0) { paint('warn', 'Tego produktu nie ma w bazie.'); info.appendChild(el('p', '', 'Kod ' + code + '. Dotknij „Czytaj skład” i przeczytaj etykietę aparatem.')); return; }
+        var p = d.product, j = WIW.judge(p, analyze);
+        paint(j.kind, j.msg);
+        info.appendChild(el('p', 'f-bad', (p.product_name_pl || p.product_name || 'Produkt bez nazwy') + (p.brands ? ' · ' + p.brands : '')));
+        j.bad.slice(0, 5).forEach(function (i) { info.appendChild(el('p', '', '⛔ ' + i.why + ': „' + i.item.slice(0, 60) + '”')); });
+        if (j.text) info.appendChild(el('p', 'f-text', 'Skład: ' + j.text.replace(/_/g, '')));
+        info.appendChild(el('p', 'f-text', 'Dane: Open Food Facts (baza tworzona przez użytkowników, może mieć błędy). Kod ' + code + '.'));
+      }).catch(function () {
+        if (alive && mine === req) paint('warn', 'Nie mogę połączyć się z bazą. Sprawdź internet i dotknij „Następny produkt”.');
+      });
+    }
+
+    /* czyta tylko to, co widać w ramce */
+    function tick() {
+      if (!alive) return;
+      if (!busy && video.videoWidth) {
+        var v = video.getBoundingClientRect(), f = shade.getBoundingClientRect();
+        var k = Math.max(v.width / video.videoWidth, v.height / video.videoHeight);
+        var sx = (f.left - v.left - (v.width - video.videoWidth * k) / 2) / k, sy = (f.top - v.top - (v.height - video.videoHeight * k) / 2) / k;
+        canvas.width = Math.round(f.width / k); canvas.height = Math.round(f.height / k);
+        canvas.getContext('2d', { willReadFrequently: true }).drawImage(video, sx, sy, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+        try {
+          var code = reader.decodeFromCanvas(canvas).getText();
+          if (/^\d{8,14}$/.test(code)) lookup(code);
+        } catch (e) { /* w tej klatce nie ma kodu */ }
+      }
+      timer = setTimeout(tick, 200);
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { paint('warn', 'Ta przeglądarka nie pozwala użyć aparatu. Wpisz numer spod kodu.'); return; }
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }).then(function (s) {
+      if (!alive) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      stream = s; video.srcObject = s; video.play().catch(function () {});
+      loadLib().then(function () {
+        if (!alive) return;
+        reader = new window.ZXingBrowser.BrowserMultiFormatOneDReader();
+        if (!busy) paint('wait', 'Szukam kodu…');
+        tick();
+      }).catch(function () { if (alive) paint('warn', 'Nie udało się pobrać czytnika. Sprawdź internet albo wpisz numer.'); });
+    }).catch(function () { paint('warn', 'Brak dostępu do aparatu. Zezwól na aparat albo wpisz numer spod kodu.'); });
+  };
+})();

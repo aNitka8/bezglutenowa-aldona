@@ -224,6 +224,7 @@
     }
     put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Skieruj aparat na skład, a przeczytam go na żywo.'),
       h('button', { class: 'btn block scanbtn', onclick: function () { WIW.scan(analyze, function (t) { ta.value = t; run(); }); } }, '📷 Czytaj skład aparatem'),
+      h('button', { class: 'btn block scanbtn', onclick: function () { WIW.barcode(analyze, function () { WIW.scan(analyze, function (t) { ta.value = t; run(); }); }); } }, '▥ Skanuj kod kreskowy'),
       h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
       h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
   }
