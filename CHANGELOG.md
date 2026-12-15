@@ -38,3 +38,5 @@
 
 ## v0.5.1
 - Nagłówek: mniejsza, biała linia „Home PROJEKT · kuchnia bez glutenu” pod „Bezglutenowa Aldona”.
+
+- Projekt opublikowany pod publicznym linkiem.
