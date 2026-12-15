@@ -10,3 +10,15 @@ html[data-mode="light"] { --surface2: #e3eceb; --line: #d3dcd8; --text: #1b2e29;
 .verdict.warn { background: #fff1c2; color: #5c4300; border-radius: 14px; padding: .8rem 1rem; font-weight: 800; }
 .waiter p { font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
 @media (max-width: 380px) { .logo .a1 { font-size: 1.1rem; } .logo .a2 { font-size: 1.8rem; } }
+
+/* licznik */
+.daynav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: center; }
+.daynav b { flex: 1; text-transform: capitalize; }
+.bar { margin: .55rem 0; }
+.blabel { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.track { height: 10px; border-radius: 6px; background: var(--surface2); overflow: hidden; margin-top: 3px; }
+.track i { display: block; height: 100%; background: var(--primary); border-radius: 6px; }
+.bar.over .track i { background: #d9651b; }
+.kcard .inp, .kcard .btn.block { width: 100%; box-sizing: border-box; margin-top: .4rem; }
+.goal { display: block; font-size: .85rem; margin-top: .5rem; }
+summary { cursor: pointer; font-weight: 800; }

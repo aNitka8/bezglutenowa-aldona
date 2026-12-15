@@ -1,5 +1,5 @@
-const CACHE = 'bga-0.1.0';
-const FILES = ['./', 'index.html', 'css/style.css', 'css/aldona.css', 'js/data.js', 'js/facts.js', 'js/images.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
+const CACHE = 'bga-0.2.0';
+const FILES = ['./', 'index.html', 'css/style.css', 'css/aldona.css', 'js/data.js', 'js/foods.js', 'js/facts.js', 'js/images.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

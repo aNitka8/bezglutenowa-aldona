@@ -11,6 +11,7 @@ WIW.knowledge = [
   { t: 'Poza domem', ico: '🧳', items: ['Zapytaj, jak przygotowują danie, nie tylko co w nim jest.', 'Pokaż kelnerowi kartę z zakładki „Karta”.', 'Na wyjazd weź przekąski: wafle ryżowe, orzechy, owoce.'] }
 ];
 WIW.sources = [
+  ['Rozporządzenie UE 1169/2011: dzienne wartości referencyjne', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj/pol'],
   ['NCEZ PZH: zalecenia w diecie bezglutenowej', 'https://ncez.pzh.gov.pl/wp-content/uploads/2024/04/zalecenia_dietetycy_dieta-bezglutenowa.pdf'],
   ['NFZ: celiakia, przewodnik dla pacjenta', 'https://www.nfz.gov.pl/aktualnosci/aktualnosci-oddzialow/celiakia-przewodnik-dla-pacjenta,460.html'],
   ['Polskie Stowarzyszenie Osób z Celiakią', 'https://celiakia.pl'],

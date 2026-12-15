@@ -8,3 +8,8 @@
 - „Czy to ma gluten?”, porady ze źródłami, karta dla kelnera.
 - Plan tygodnia, lista zakupów, własne przepisy, tryb ciemny.
 - Firmowy turkus i tło w kratkę.
+
+## v0.2.0
+- Licznik dnia: kalorie, białko, tłuszcz, węglowodany, cukry, błonnik, witaminy i minerały; własne cele.
+- Wartości przepisów liczone z gramatury składników (`js/foods.js`); witaminy na stronie przepisu.
+- Plan tygodnia przeniesiony na stronę główną.
