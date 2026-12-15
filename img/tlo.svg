@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke-linecap="round">
+<g opacity=".17">
+<!-- plaster cytryny -->
+<g stroke="#e0a400" stroke-width="3"><circle cx="48" cy="50" r="26"/><circle cx="48" cy="50" r="19"/><path d="M48 31v38M29 50h38M35 37l26 26M61 37L35 63"/></g>
+<!-- krążki -->
+<g stroke="#1c6f7a" stroke-width="4"><circle cx="178" cy="132" r="22"/><circle cx="178" cy="132" r="9"/><circle cx="62" cy="190" r="11"/></g>
+<!-- liście -->
+<g stroke="#2e8b57" stroke-width="3"><path d="M150 52c14-24 40-28 56-24-2 18-20 40-56 24zM150 52l36-16"/><path d="M96 138c-22-6-34-26-34-42 18-2 40 10 34 42zM96 138L72 108"/></g>
+<!-- fale -->
+<g stroke="#1c6f7a" stroke-width="4"><path d="M108 208q10-12 20 0t20 0t20 0"/><path d="M118 224q10-12 20 0t20 0t20 0"/><path d="M112 92q8-10 16 0t16 0"/></g>
+</g>
+<g opacity=".3"><g fill="#f2b705"><circle cx="120" cy="30" r="5"/><circle cx="218" cy="190" r="6"/><circle cx="26" cy="128" r="4"/></g><g fill="#1c6f7a"><circle cx="100" cy="66" r="3"/><circle cx="220" cy="84" r="4"/><circle cx="24" cy="222" r="3"/></g></g>
+</svg>

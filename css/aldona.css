@@ -24,3 +24,7 @@ html[data-mode="light"] { --surface2: #e3eceb; --line: #d3dcd8; --text: #1b2e29;
 .kcard .inp, .kcard .btn.block { width: 100%; box-sizing: border-box; margin-top: .4rem; }
 .goal { display: block; font-size: .85rem; margin-top: .5rem; }
 summary { cursor: pointer; font-weight: 800; }
+
+/* v0.4.0: wzór w tle zamiast kratki */
+body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); background-size: 240px 240px; }
+@media print { body { background-image: none !important; } }

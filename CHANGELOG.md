@@ -28,3 +28,6 @@
 
 ## v0.3.3
 - Na dole strony głównej podpis „stworzone przez: aNitka ;)”.
+
+## v0.4.0
+- Nowe tło: plasterki cytryny, listki, krążki i fale zamiast kratki.
