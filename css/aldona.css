@@ -60,3 +60,6 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .scan-panel { max-height: 60%; }
 .scan-panel .row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; position: sticky; bottom: 0; background: inherit; }
 .scan-panel .row .btn { flex: 1; width: auto; margin: 0; padding: 8px 6px; font-size: .8rem; }
+
+/* v0.8.0: wybór języka karty */
+.chips.langs { flex-wrap: wrap; overflow: visible; }

@@ -46,3 +46,6 @@
 
 ## v0.7.0
 - „Skanuj kod kreskowy”: odczyt kodu aparatem i sprawdzenie produktu w bazie Open Food Facts; można też wpisać numer.
+
+## v0.8.0
+- Karta dla kelnera: 21 języków, wybór przyciskiem, pod spodem polskie tłumaczenie. Ostatni język jest zapamiętywany.

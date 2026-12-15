@@ -66,7 +66,7 @@
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
         quick('💡', 'Porady', 'Zasady diety', '#/know'),
-        quick('📇', 'Karta dla kelnera', 'PL · EN · DE · IT', '#/card'),
+        quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
         quick('🛒', 'Zakupy', S.shop.filter(function (x) { return !x.done; }).length + ' do kupienia', '#/shop')),
       h('h2', {}, 'Przepis na dziś'), recipeCard(day),
@@ -239,8 +239,23 @@
       disclaimer());
   }
   function viewCard() {
-    put(h('h1', {}, 'Karta dla kelnera'), h('p', { class: 'muted' }, 'Pokaż na telefonie w restauracji.'),
-      WIW.card.map(function (c) { return h('section', { class: 'kcard waiter' }, h('h2', {}, c[0]), h('p', {}, c[1])); }));
+    var box = h('div', {}), list = WIW.card, pl = list[0];
+    function card(c) {
+      return h('section', { class: 'kcard waiter' }, h('h2', {}, c[1] + ' ' + c[3]),
+        h('p', { lang: c[0], dir: c[0] === 'ar' ? 'rtl' : 'ltr' }, c[4]));
+    }
+    function draw() {
+      var c = list.filter(function (x) { return x[0] === S.lang; })[0] || list[1];
+      box.textContent = '';
+      box.appendChild(card(c));
+      if (c !== pl) box.appendChild(h('details', { class: 'kcard' }, h('summary', {}, 'Co tu jest napisane? (po polsku)'), h('p', {}, pl[4] + (/^(zh|ja|th)$/.test(c[0]) ? ' (W tym języku karta ostrzega też, że sos sojowy i niektóre sosy zawierają pszenicę.)' : ''))));
+      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.getAttribute('data-l') === c[0]); });
+    }
+    var chips = h('div', { class: 'chips langs' }, list.map(function (c) {
+      return h('button', { class: 'chip', 'data-l': c[0], onclick: function () { S.lang = c[0]; save(); draw(); } }, c[1] + ' ' + c[2]);
+    }));
+    put(h('h1', {}, 'Karta dla kelnera'), h('p', { class: 'muted' }, 'Wybierz język i pokaż telefon w restauracji.'), chips, box);
+    draw();
   }
 
   /* ===== Plan tygodnia ===== */
