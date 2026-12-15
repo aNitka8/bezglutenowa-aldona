@@ -16,3 +16,6 @@
 
 ## v0.2.1
 - Pod „Co dziś jemy?”: „Smacznie, zdrowo, bez glutenu”.
+
+## v0.3.0
+- Licznik: wszystkie witaminy (A, B1–B7, B9, B12, C, D, E, K), sód, potas, krzem, omega-3 i omega-6 (`js/micro.js`, ten sam plik w obu apkach).
