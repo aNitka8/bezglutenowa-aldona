@@ -42,7 +42,18 @@ window.WIW = window.WIW || {};
   WIW.clean = function (text) { return text.replace(/-\s*\n\s*/g, '').replace(/\s*\n\s*/g, ' ').trim(); };
 
   /* analyze(text) -> {bad:[{item,why}], maybe:[...]}; done(tekst) po zamknięciu przyciskiem „Pokaż wynik” */
-  WIW.scan = function (analyze, done) {
+  /* przełącznik na dole skanera; other() otwiera drugi tryb */
+  WIW.scanSwitch = function (mode, stop, other) {
+    var sw = el('div', 'scan-switch');
+    [['code', '▥ Kod kreskowy'], ['text', '📷 Czytaj skład']].forEach(function (m) {
+      var b = el('button', m[0] === mode ? 'on' : '', m[1]);
+      b.onclick = function () { if (m[0] !== mode) { stop(); other(); } };
+      sw.appendChild(b);
+    });
+    return sw;
+  };
+
+  WIW.scan = function (analyze, done, swap) {
     if (close) return;
     var box = el('div', 'scan'), video = el('video'), shade = el('div', 'scan-frame'), canvas = document.createElement('canvas');
     var top = el('div', 'scan-top', 'Skieruj ramkę na skład produktu'), panel = el('div', 'scan-panel');
@@ -67,6 +78,7 @@ window.WIW = window.WIW || {};
       box.remove(); window.removeEventListener('hashchange', stop);
     }
     close = stop;
+    if (swap) panel.prepend(WIW.scanSwitch('text', stop, swap));
     x.onclick = stop; again.onclick = reset;
     show.onclick = function () { var t = best.text; stop(); done(t); };
     window.addEventListener('hashchange', stop);

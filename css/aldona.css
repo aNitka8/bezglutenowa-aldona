@@ -63,3 +63,12 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 
 /* v0.8.0: wybór języka karty */
 .chips.langs { flex-wrap: wrap; overflow: visible; }
+
+/* v0.9.0: duży przycisk i przełącznik skanerów */
+.bigcheck { display: flex; align-items: center; justify-content: center; gap: .9rem; width: 100%; box-sizing: border-box; margin: .4rem 0 1rem; padding: 1.1rem; border: 3px solid #f2b705; border-radius: 20px; background: #1c6f7a; color: #fff; font: inherit; cursor: pointer; box-shadow: var(--shadow); text-align: left; }
+.bigcheck .bi { font-size: 2.4rem; }
+.bigcheck b { display: block; font-size: 1.45rem; text-transform: uppercase; }
+.bigcheck small { display: block; font-size: 1.05rem; color: #fff; }
+.scan-switch { display: flex; gap: 6px; margin-bottom: 8px; }
+.scan-switch button { flex: 1; font: inherit; font-weight: 800; font-size: .9rem; padding: 10px 4px; border-radius: 12px; border: 2px solid #f2b705; background: transparent; color: #fff; }
+.scan-switch button.on { background: #f2b705; color: #14261b; }

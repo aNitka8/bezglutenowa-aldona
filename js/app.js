@@ -58,9 +58,15 @@
   function quick(ico, t, sub, href) {
     return h('a', { class: 'qtile', href: href }, h('span', { class: 'qi' }, ico), h('b', {}, t), h('small', {}, sub));
   }
+  /* skanery: z pierwszej strony i z „Ma gluten?” */
+  var scanned = '';
+  function showText(t) { scanned = t; if (location.hash === '#/check') viewCheck(); else location.hash = '#/check'; }
+  function scanText() { WIW.scan(analyze, showText, scanCode); }
+  function scanCode() { WIW.barcode(analyze, scanText); }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bez glutenu'),
+      h('button', { class: 'bigcheck', onclick: scanCode }, h('span', { class: 'bi' }, '🔍'), h('span', {}, h('b', {}, 'Sprawdź produkt'), h('small', {}, 'czy ma gluten?'))),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
@@ -223,10 +229,11 @@
       add(out, h('p', { class: 'muted' }, 'To tylko szukanie słów, nie gwarancja. Pewność daje oznaczenie „bezglutenowy” lub przekreślony kłos.'));
     }
     put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Skieruj aparat na skład, a przeczytam go na żywo.'),
-      h('button', { class: 'btn block scanbtn', onclick: function () { WIW.scan(analyze, function (t) { ta.value = t; run(); }); } }, '📷 Czytaj skład aparatem'),
-      h('button', { class: 'btn block scanbtn', onclick: function () { WIW.barcode(analyze, function () { WIW.scan(analyze, function (t) { ta.value = t; run(); }); }); } }, '▥ Skanuj kod kreskowy'),
+      h('button', { class: 'btn block scanbtn', onclick: scanText }, '📷 Czytaj skład aparatem'),
+      h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj kod kreskowy'),
       h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
       h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
+    if (scanned) { ta.value = scanned; scanned = ''; run(); }
   }
 
   /* ===== Porady i karta ===== */

@@ -41,9 +41,9 @@ window.WIW = window.WIW || {};
     var top = el('div', 'scan-top', 'Ustaw kod kreskowy w ramce'), panel = el('div', 'scan-panel');
     var verdict = el('div', 'scan-verdict wait', 'Włączam aparat…'), info = el('div', 'scan-found');
     var manual = el('div', 'addrow'), inp = el('input', 'inp'), go = el('button', 'btn', 'Sprawdź');
-    inp.type = 'text'; inp.inputMode = 'numeric'; inp.placeholder = 'albo wpisz numer spod kodu'; manual.append(inp, go);
-    var again = el('button', 'btn ghost', '↺ Następny produkt'), read = el('button', 'btn ghost', '📷 Czytaj skład'), x = el('button', 'btn ghost', '✕ Zamknij');
-    var row = el('div', 'row'); row.append(again, read, x);
+    inp.type = 'text'; inp.inputMode = 'numeric'; inp.placeholder = 'lub wpisz numer kodu'; manual.append(inp, go);
+    var again = el('button', 'btn ghost', '↺ Następny produkt'), x = el('button', 'btn ghost', '✕ Zamknij');
+    var row = el('div', 'row'); row.append(again, x);
     video.muted = true; video.autoplay = true; video.setAttribute('playsinline', '');
     panel.append(verdict, info, manual, row); box.append(video, shade, top, panel); document.body.appendChild(box);
 
@@ -55,7 +55,7 @@ window.WIW = window.WIW || {};
       box.remove(); window.removeEventListener('hashchange', stop);
     }
     close = stop; x.onclick = stop; window.addEventListener('hashchange', stop);
-    read.onclick = function () { stop(); label(); };
+    panel.prepend(WIW.scanSwitch('code', stop, label));
     again.onclick = function () { req++; busy = false; info.textContent = ''; inp.value = ''; paint('wait', 'Szukam kodu…'); };
     go.onclick = function () { var c = inp.value.replace(/\D/g, ''); if (c.length < 8) { paint('warn', 'Wpisz cały numer (8–13 cyfr).'); return; } lookup(c); };
     inp.onkeydown = function (e) { if (e.key === 'Enter') go.onclick(); };

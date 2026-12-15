@@ -49,3 +49,6 @@
 
 ## v0.8.0
 - Karta dla kelnera: 21 języków, wybór przyciskiem, pod spodem polskie tłumaczenie. Ostatni język jest zapamiętywany.
+
+## v0.9.0
+- Duży przycisk „Sprawdź produkt” na pierwszej stronie; w skanerze przełącznik „Kod kreskowy / Czytaj skład”.
