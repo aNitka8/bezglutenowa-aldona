@@ -60,7 +60,7 @@
   }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
-    put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Smacznie i bez glutenu'),
+    put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bez glutenu'),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),

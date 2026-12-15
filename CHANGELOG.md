@@ -13,3 +13,6 @@
 - Licznik dnia: kalorie, białko, tłuszcz, węglowodany, cukry, błonnik, witaminy i minerały; własne cele.
 - Wartości przepisów liczone z gramatury składników (`js/foods.js`); witaminy na stronie przepisu.
 - Plan tygodnia przeniesiony na stronę główną.
+
+## v0.2.1
+- Pod „Co dziś jemy?”: „Smacznie, zdrowo, bez glutenu”.
