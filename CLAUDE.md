@@ -1,0 +1,7 @@
+# Bezglutenowa Aldona – instrukcje dla Claude
+
+Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ jej uruchamiać poleceń.
+- Każdy krok zapisuj na GitHubie: sprawdź, commit (adres noreply), tag przy etapach, `git push`. Dopisuj do `CHANGELOG.md`.
+- Nigdy nie commituj kluczy API ani haseł.
+- Repozytorium jest PRYWATNE (publiczne tylko na prośbę Anity).
+- Jeśli to aplikacja: firmowy turkus `#1c6f7a` w nagłówku i tło w kratkę `#eef0ed`, jak na stronie home-projekt.
