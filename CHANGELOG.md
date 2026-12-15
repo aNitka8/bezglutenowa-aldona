@@ -22,3 +22,6 @@
 
 ## v0.3.1
 - Nagłówek z firmowym logo „Home PROJEKT”, pod spodem „Bezglutenowa Aldona”.
+
+## v0.3.2
+- Nagłówek: u góry „Bezglutenowa Aldona” jak wcześniej, pod spodem firmowe „Home PROJEKT”.
