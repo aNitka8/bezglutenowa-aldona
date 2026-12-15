@@ -55,3 +55,6 @@
 
 ## v0.10.0
 - „Moje produkty”: po zeskanowaniu można zapisać produkt jako „mogę jeść” lub „nie kupuję” (tylko w telefonie).
+
+## v0.11.0
+- Zdjęcia przy kolejnych 53 przepisach (razem 62 ze 123), z autorem i licencją.

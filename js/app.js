@@ -152,7 +152,7 @@
     var n = portions[id] || r.serv, c = WIW.imgs && WIW.imgs[r.id], pp = WIW.perPortion(r);
     var daySel = h('select', { class: 'inp sel' }, DAYS.map(function (d, i) { return h('option', { value: i }, d); }));
     put(h('a', { class: 'back', href: '#/recipes' }, '← Przepisy'),
-      c ? h('figure', { class: 'photo' }, h('img', { src: img(r.id), alt: r.title }), h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons'))) : null,
+      c ? h('figure', { class: 'photo' }, h('img', { src: img(r.id), alt: r.title }), h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.src || 'Wikimedia Commons'))) : null,
       h('div', { class: 'rhead' }, h('span', { class: 'rbig' }, r.ico), h('div', {}, h('h1', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min'))),
       h('div', { class: 'meta' },
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + ' ' + plural(n, 'porcja', 'porcje', 'porcji')), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
