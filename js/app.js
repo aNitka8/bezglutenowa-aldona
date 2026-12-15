@@ -62,7 +62,7 @@
   var scanned = '';
   function showText(t) { scanned = t; if (location.hash === '#/check') viewCheck(); else location.hash = '#/check'; }
   function scanText() { WIW.scan(analyze, showText, scanCode); }
-  function scanCode() { WIW.barcode(analyze, scanText); }
+  function scanCode() { WIW.barcode(analyze, scanText, function () { if (location.hash === '#/products') viewProducts(); }); }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bez glutenu'),
@@ -71,6 +71,7 @@
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
+        quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('💡', 'Porady', 'Zasady diety', '#/know'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
@@ -231,6 +232,7 @@
     put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Skieruj aparat na skład, a przeczytam go na żywo.'),
       h('button', { class: 'btn block scanbtn', onclick: scanText }, '📷 Czytaj skład aparatem'),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj kod kreskowy'),
+      h('a', { class: 'btn ghost lnk', href: '#/products' }, '⭐ Moje produkty'),
       h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
       h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
     if (scanned) { ta.value = scanned; scanned = ''; run(); }
@@ -263,6 +265,22 @@
     }));
     put(h('h1', {}, 'Karta dla kelnera'), h('p', { class: 'muted' }, 'Wybierz język i pokaż telefon w restauracji.'), chips, box);
     draw();
+  }
+
+  /* ===== Moje produkty ===== */
+  function viewProducts() {
+    var list = WIW.products.list();
+    function section(title, ok) {
+      var items = list.filter(function (p) { return p.ok === ok; });
+      return h('section', { class: 'kcard' }, h('h2', {}, title), items.length ? h('ul', { class: 'shop' }, items.map(function (p) {
+        return h('li', {}, h('label', {}, h('span', {}, p.name, h('small', { class: 'muted' }, ' · ' + p.code + ' · ' + p.d))),
+          h('button', { class: 'x', 'aria-label': 'Usuń ' + p.name, onclick: function () { if (confirm('Usunąć „' + p.name + '” z listy?')) { WIW.products.del(p.code); viewProducts(); } } }, '✕'));
+      })) : h('p', { class: 'muted' }, 'Jeszcze nic.'));
+    }
+    put(h('h1', {}, 'Moje produkty'), h('p', { class: 'muted' }, 'Produkty sprawdzone kodem kreskowym i zapisane. Lista jest tylko w tym telefonie.'),
+      h('button', { class: 'btn block', onclick: scanCode }, '▥ Skanuj kolejny produkt'),
+      section('👍 Mogę jeść', true), section('👎 Nie kupuję', false),
+      h('p', { class: 'muted small' }, 'Producent może zmienić skład. Co jakiś czas sprawdź opakowanie jeszcze raz.'));
   }
 
   /* ===== Plan tygodnia ===== */
@@ -358,11 +376,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

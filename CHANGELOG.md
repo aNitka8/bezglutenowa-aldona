@@ -52,3 +52,6 @@
 
 ## v0.9.0
 - Duży przycisk „Sprawdź produkt” na pierwszej stronie; w skanerze przełącznik „Kod kreskowy / Czytaj skład”.
+
+## v0.10.0
+- „Moje produkty”: po zeskanowaniu można zapisać produkt jako „mogę jeść” lub „nie kupuję” (tylko w telefonie).

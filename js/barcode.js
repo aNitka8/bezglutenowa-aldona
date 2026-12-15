@@ -35,7 +35,7 @@ window.WIW = window.WIW || {};
   };
 
   /* analyze: z zakładki „Ma gluten?”; label(): przejście do czytania etykiety */
-  WIW.barcode = function (analyze, label) {
+  WIW.barcode = function (analyze, label, closed) {
     if (close) return;
     var box = el('div', 'scan'), video = el('video'), shade = el('div', 'scan-frame bars'), canvas = document.createElement('canvas');
     var top = el('div', 'scan-top', 'Ustaw kod kreskowy w ramce'), panel = el('div', 'scan-panel');
@@ -54,11 +54,31 @@ window.WIW = window.WIW || {};
       if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       box.remove(); window.removeEventListener('hashchange', stop);
     }
-    close = stop; x.onclick = stop; window.addEventListener('hashchange', stop);
+    close = stop; x.onclick = function () { stop(); if (closed) closed(); }; window.addEventListener('hashchange', stop);
     panel.prepend(WIW.scanSwitch('code', stop, label));
     again.onclick = function () { req++; busy = false; info.textContent = ''; inp.value = ''; paint('wait', 'Szukam kodu…'); };
     go.onclick = function () { var c = inp.value.replace(/\D/g, ''); if (c.length < 8) { paint('warn', 'Wpisz cały numer (8–13 cyfr).'); return; } lookup(c); };
     inp.onkeydown = function (e) { if (e.key === 'Enter') go.onclick(); };
+
+    /* Twoja wcześniejsza decyzja i przyciski zapisu; nie zmienia oceny z bazy */
+    function mine_(code, name, kind) {
+      var box = el('div', 'scan-mine'), note = el('p', 'f-bad'), nm = el('input', 'inp'), r = el('div', 'scan-save');
+      var yes = el('button', 'btn ghost', '👍 Mogę jeść'), no = el('button', 'btn ghost', '👎 Nie kupuję');
+      function show() {
+        var s = WIW.products.get(code);
+        note.textContent = s ? 'Masz zapisane (' + s.d + '): ' + (s.ok ? '👍 mogę jeść' : '👎 nie kupuję') : 'Zapisz na swojej liście:';
+        if (s) nm.value = s.name;
+        yes.classList.toggle('on', !!s && s.ok); no.classList.toggle('on', !!s && !s.ok);
+      }
+      function put(ok) {
+        if (ok && kind === 'no' && !window.confirm('Ten produkt ma gluten. Na pewno zapisać jako „mogę jeść”?')) return;
+        if (!WIW.products.save(code, nm.value.trim(), ok)) { note.textContent = 'Nie udało się zapisać w tym telefonie.'; return; }
+        show();
+      }
+      nm.type = 'text'; nm.placeholder = 'nazwa produktu'; nm.value = name || '';
+      yes.onclick = function () { put(true); }; no.onclick = function () { put(false); };
+      r.append(yes, no); box.append(note, nm, r); show(); info.prepend(box);
+    }
 
     function lookup(code) {
       var mine = ++req; busy = true; info.textContent = ''; paint('wait', 'Sprawdzam ' + code + '…');
@@ -69,15 +89,16 @@ window.WIW = window.WIW || {};
         return r.json();
       }).then(function (d) {
         if (!alive || mine !== req) return;
-        if (!d.product || d.status === 0) { paint('warn', 'Tego produktu nie ma w bazie.'); info.appendChild(el('p', '', 'Kod ' + code + '. Dotknij „Czytaj skład” i przeczytaj etykietę aparatem.')); return; }
+        if (!d.product || d.status === 0) { paint('warn', 'Tego produktu nie ma w bazie.'); info.appendChild(el('p', '', 'Kod ' + code + '. Dotknij „Czytaj skład” i przeczytaj etykietę aparatem.')); mine_(code, '', 'warn'); return; }
         var p = d.product, j = WIW.judge(p, analyze);
         paint(j.kind, j.msg);
         info.appendChild(el('p', 'f-bad', (p.product_name_pl || p.product_name || 'Produkt bez nazwy') + (p.brands ? ' · ' + p.brands : '')));
         j.bad.slice(0, 5).forEach(function (i) { info.appendChild(el('p', '', '⛔ ' + i.why + ': „' + i.item.slice(0, 60) + '”')); });
         if (j.text) info.appendChild(el('p', 'f-text', 'Skład: ' + j.text.replace(/_/g, '')));
         info.appendChild(el('p', 'f-text', 'Dane: Open Food Facts (baza tworzona przez użytkowników, może mieć błędy). Kod ' + code + '.'));
+        mine_(code, p.product_name_pl || p.product_name, j.kind);
       }).catch(function () {
-        if (alive && mine === req) paint('warn', 'Nie mogę połączyć się z bazą. Sprawdź internet i dotknij „Następny produkt”.');
+        if (alive && mine === req) { paint('warn', 'Nie mogę połączyć się z bazą. Sprawdź internet i dotknij „Następny produkt”.'); mine_(code, '', 'warn'); }
       });
     }
 

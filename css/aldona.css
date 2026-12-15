@@ -72,3 +72,11 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .scan-switch { display: flex; gap: 6px; margin-bottom: 8px; }
 .scan-switch button { flex: 1; font: inherit; font-weight: 800; font-size: .9rem; padding: 10px 4px; border-radius: 12px; border: 2px solid #f2b705; background: transparent; color: #fff; }
 .scan-switch button.on { background: #f2b705; color: #14261b; }
+
+/* v0.10.0: moje produkty */
+.scan-mine { border-bottom: 1px solid rgba(255,255,255,.25); margin-bottom: 8px; padding-bottom: 8px; }
+.scan-mine .inp { width: 100%; box-sizing: border-box; color: #000; background: #fff; }
+.scan-save { display: flex; gap: 6px; }
+.scan-save .btn { flex: 1; margin: 6px 0 0; }
+.scan-save .btn.on { background: #f2b705; color: #14261b; }
+.scan-panel .row { background: #10262a; }
