@@ -19,3 +19,6 @@
 
 ## v0.3.0
 - Licznik: wszystkie witaminy (A, B1–B7, B9, B12, C, D, E, K), sód, potas, krzem, omega-3 i omega-6 (`js/micro.js`, ten sam plik w obu apkach).
+
+## v0.3.1
+- Nagłówek z firmowym logo „Home PROJEKT”, pod spodem „Bezglutenowa Aldona”.
