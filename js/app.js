@@ -197,7 +197,7 @@
     text.toLowerCase().split(/[,;\n().:]+/).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (it) {
       n++;
       var trace = /może zawierać|śladow|ślady/.test(it);
-      var labelled = /bezglutenow|bez glutenu/.test(it);
+      var labelled = /bezglutenow|bez (dodatku )?glutenu/.test(it);
       if (labelled && !trace) return;
       var b = hit(WIW.bad, it);
       if (b) { (trace ? maybe : bad).push({ item: it, why: trace ? 'możliwe ślady: ' + b : b }); return; }

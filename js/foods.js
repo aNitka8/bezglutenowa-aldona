@@ -90,7 +90,24 @@ honey|Miód|304|0.3|82|0|82|0.2|0.5|0|0|2|0.4|6|2|12
 maple|Syrop klonowy|260|0|67|0|60|0|0|0|0|0|0.1|102|21|20
 juice|Sok owocowy 100%|45|0.4|11|0.1|9|0.2|30|0|0|20|0.2|11|10|250
 gelatin|Żelatyna|335|86|0|0.1|0|0|0|0|0|0|1.1|55|22|5
-yeast|Drożdże suche|325|40|41|7.6|0|27|0|0|0|2340|2.2|30|54|7`.split('\n').forEach(function (line) {
+yeast|Drożdże suche|325|40|41|7.6|0|27|0|0|0|2340|2.2|30|54|7
+lentils|Soczewica czerwona sucha|350|24|60|1.5|2|11|1|0|0|200|7|40|60|50
+beet|Burak|43|1.6|10|0.2|7|2.8|5|0|0|109|0.8|16|23|100
+cauli|Kalafior|25|1.9|5|0.3|1.9|2|48|0|0|57|0.4|22|15|200
+sauerkraut|Kapusta kiszona|19|0.9|4.3|0.1|1.8|2.9|15|0|0|24|1.5|30|13|100
+corn|Kukurydza z puszki|80|3|16|1.2|4|2.4|4|0|0|40|0.5|3|20|80
+peas|Groszek / kiełki|60|5|9|0.5|3|4|12|0|0|60|1.3|30|30|50
+pear|Gruszka|57|0.4|15|0.1|10|3.1|4|0|0|7|0.2|9|7|170
+kiwi|Kiwi|61|1.1|15|0.5|9|3|93|0|0|25|0.3|34|17|75
+mango|Mango|60|0.8|15|0.4|14|1.6|36|0|0|43|0.2|11|10|200
+almonds|Migdały|579|21|22|50|4.4|12.5|0|0|0|44|3.7|269|270|20
+dates|Daktyle suszone|282|2.5|75|0.4|63|8|0.4|0|0|19|1|39|43|20
+raisins|Rodzynki|300|3|79|0.5|59|3.7|2|0|0|5|1.9|50|32|20
+coconut|Wiórki kokosowe|660|7|24|65|7|16|1|0|0|9|3.3|26|90|10
+tuna|Tuńczyk z puszki|116|26|0|1|0|0|0|2|2.5|4|1.3|11|30|65
+cod|Dorsz|82|18|0|0.7|0|0|1|1|1|7|0.4|16|32|150
+quinoa|Komosa ryżowa sucha|368|14|64|6|3|7|0|0|0|184|4.6|47|197|50
+cornflour|Mąka kukurydziana|361|7|77|3.9|0.6|7|0|0|0|25|3.5|6|127|30`.split('\n').forEach(function (line) {
   var p = line.split('|');
   WIW.foods[p[0]] = { name: p[1], v: p.slice(2, 15).map(Number), portion: Number(p[15]) };
 });

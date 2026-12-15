@@ -31,3 +31,7 @@
 
 ## v0.4.0
 - Nowe tło: plasterki cytryny, listki, krążki i fale zamiast kratki.
+
+## v0.5.0
+- 82 nowe przepisy, razem 123.
+- „Czy to ma gluten?” nie zgłasza już napisu „bez dodatku glutenu”.
