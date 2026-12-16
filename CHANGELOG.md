@@ -98,6 +98,10 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.28.0
+- Kafelek „Czytam etykiety” (znaczki i daty, kody z naklejek, zdrowie, skład).
+- „Teraz w sezonie” z przechowywaniem i „Ciekawostka dnia” na stronie głównej.
+
 ## v0.27.0
 - „Kody z naklejek i GMO” (`#/plu`): 4–5-cyfrowe kody PLU z polskimi nazwami, zasady GMO.
 - W ocenie „Zdrowie” wzmianka o GMO w składzie.

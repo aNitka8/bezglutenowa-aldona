@@ -82,6 +82,11 @@
     A.read();
     return box;
   }
+  function triviaCard() {
+    var n = WIW.trivia.length, i = Math.floor(Date.now() / 864e5) % n, p = h('p', {}, WIW.trivia[i]);
+    return h('section', { class: 'kcard trivia' }, h('h2', {}, '💡 Ciekawostka dnia'), p,
+      h('button', { class: 'btn ghost', onclick: function () { i = (i + 1) % n; p.textContent = WIW.trivia[i]; } }, 'Następna ›'));
+  }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(h('h1', { class: 'center' }, 'Co Aldonka dziś szykuje?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bezglutenowo'),
@@ -94,13 +99,14 @@
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
         quick('💡', 'Porady', 'Co mogę jeść i zasady', '#/know'),
-        quick('🛡️', 'Czy to zdrowe?', 'Dodatki i wycofania', '#/health'),
-        quick('🍌', 'Kody z naklejek', 'Owoce, bio i GMO', '#/plu'),
+        quick('🏷️', 'Czytam etykiety', 'Kody, znaczki, zdrowie', '#/labels'),
+        quick('🍓', 'Teraz w sezonie', 'Owoce i warzywa', '#/season'),
         quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
         quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
         quick('🛒', 'Zakupy', S.shop.filter(function (x) { return !x.done; }).length + ' do kupienia', '#/shop')),
+      triviaCard(),
       h('h2', {}, 'Przepis na dziś'), recipeCard(day),
       installCard(), disclaimer(),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
@@ -522,6 +528,40 @@
       h('p', { class: 'muted small' }, 'Lista kodów: IFPS (międzynarodowa organizacja), stan z 1.12.2025. Nazwy odmian są po angielsku. Kody są dobrowolne, więc nie każdy sklep ich używa.'));
   }
 
+  /* ===== Czytam etykiety i sezon ===== */
+  function viewLabels() {
+    put(h('h1', {}, 'Czytam etykiety'), h('p', { class: 'muted' }, 'Wszystko, co przydaje się przy półce w sklepie.'),
+      h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj produkt'),
+      h('div', { class: 'quick' },
+        quick('🔖', 'Znaczki i daty', 'Co znaczą na opakowaniu', '#/signs'),
+        quick('🍌', 'Kody z naklejek', 'Owoce, bio i GMO', '#/plu'),
+        quick('🛡️', 'Czy to zdrowe?', 'Dodatki i wycofania', '#/health'),
+        quick('📷', 'Czytaj skład', 'Czy to ma gluten?', '#/check')));
+  }
+  function viewSigns() {
+    put(h('h1', {}, 'Znaczki i daty'), h('p', { class: 'muted' }, 'Dotknij, żeby przeczytać.'),
+      WIW.signs.map(function (g) {
+        return h('section', { class: 'kcard' }, h('h2', {}, g[0]), g[1].map(function (x) {
+          return h('details', { class: 'canrow' }, h('summary', {}, x[0] + ' ' + x[1]), h('p', {}, x[2]));
+        }));
+      }),
+      h('a', { class: 'btn ghost block lnk', href: '#/labels' }, '‹ Czytam etykiety'));
+  }
+  function viewSeason() {
+    var M = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+    var out = h('div', { 'aria-live': 'polite' }), now = new Date().getMonth();
+    function chips(t) { return h('div', { class: 'seasonlist' }, t.split(', ').map(function (x) { return h('span', {}, x); })); }
+    function draw(m) {
+      var s = WIW.season[m]; out.innerHTML = '';
+      add(out, h('section', { class: 'kcard' }, h('h2', {}, '🌱 Świeże: ' + M[m].toLowerCase()), chips(s[0])));
+      if (s[1]) add(out, h('section', { class: 'kcard' }, h('h2', {}, '📦 Z przechowalni'), chips(s[1])));
+    }
+    var sel = h('select', { class: 'inp', 'aria-label': 'Miesiąc', onchange: function () { draw(+sel.value); } }, M.map(function (x, i) { return h('option', { value: i, selected: i === now ? 'selected' : null }, x); }));
+    put(h('h1', {}, 'Teraz w sezonie'), h('p', { class: 'muted' }, 'Polskie owoce i warzywa. Terminy są orientacyjne i zależą od pogody.'), sel, out,
+      h('section', { class: 'kcard' }, h('h2', {}, '🧺 Jak przechowywać'), WIW.keep.map(function (x) { return h('p', {}, h('b', {}, x[0] + '. '), x[1]); })));
+    draw(now);
+  }
+
   /* ===== W pobliżu ===== */
   function viewNear() {
     function map(ico, label, query) { return h('a', { class: 'btn block lnk scanbtn', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), target: '_blank', rel: 'noopener' }, ico + ' ' + label); }
@@ -726,11 +766,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

@@ -22,3 +22,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/health.js`: ocena zdrowotna ze składu (lista dodatków w `WIW.additives`). Ostrożne sformułowania; to przesiew, nie badanie. Nie porównuje produktów z listą wycofanych.
 - `js/alerts.js` + `gis.json`: ostrzeżenia GIS; `gis.json` zapisuje bot (`.github/workflows/gis.yml`, 2× dziennie), więc przed pushem zrób `git pull --rebase`.
 - `js/plu.js`: kody PLU (wygenerowane z kopii listy IFPS, stan 1.12.2025). Cyfra 8 NIE oznacza GMO.
+- `js/labels.js`: znaczki i daty, sezon w Polsce, przechowywanie, ciekawostki (treść ogólna, do przejrzenia).

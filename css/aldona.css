@@ -165,3 +165,8 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .plures p { margin: .4rem 0 0; font-size: .9rem; }
 .plures.ok { border-color: #2f9e5b; }
 .plures.warn { border-color: #f2b705; }
+
+/* v0.28.0: sezon i ciekawostki */
+.seasonlist { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seasonlist span { border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; }
+.trivia p { font-size: 1rem; }
