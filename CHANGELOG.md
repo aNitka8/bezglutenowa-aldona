@@ -159,3 +159,6 @@
 
 ## v0.42.0
 - „Dobrze wiedzieć”: informacja, że treści pochodzą z internetu i nie sprawdzał ich lekarz.
+
+## v0.42.1
+- „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).

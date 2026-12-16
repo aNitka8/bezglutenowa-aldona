@@ -49,7 +49,7 @@
   }
   function disclaimer() {
     return h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości odżywcze są orientacyjne. Zawsze sprawdzaj etykiety. Aplikacja nie zastępuje lekarza ani dietetyka.'),
-      h('p', {}, 'Informacje w aplikacji zebraliśmy z internetu i ogólnej wiedzy, a lekarz ich osobiście nie sprawdzał. Traktuj je jak życzliwą podpowiedź 🙂'));
+      h('p', {}, 'Dzienne normy pochodzą z „Norm żywienia dla populacji Polski” (NIZP PZH, 2024), a ostrzeżenia o produktach z Głównego Inspektoratu Sanitarnego. Pozostałe porady to ogólna wiedza o żywieniu. Lekarz ich osobiście nie sprawdzał, więc traktuj je jak życzliwą podpowiedź 🙂'));
   }
   function tile(c) {
     var n = all().filter(function (r) { return r.cat === c.k; }).length, ph = img(c.img);
