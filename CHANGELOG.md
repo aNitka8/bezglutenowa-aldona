@@ -98,6 +98,10 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.27.0
+- „Kody z naklejek i GMO” (`#/plu`): 4–5-cyfrowe kody PLU z polskimi nazwami, zasady GMO.
+- W ocenie „Zdrowie” wzmianka o GMO w składzie.
+
 ## v0.26.0
 - Wiadomości o wycofanych produktach (ostrzeżenia GIS): czerwony pasek na stronie głównej i lista w „Zdrowie i wycofania”.
 - GitHub Actions (`.github/workflows/gis.yml`) pobiera listę dwa razy dziennie (`tools/gis.mjs` → `gis.json`).

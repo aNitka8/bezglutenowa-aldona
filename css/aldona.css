@@ -157,3 +157,11 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .alert { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-left: 4px solid var(--line); padding: .35rem .6rem; margin: .5rem 0; font-size: .9rem; }
 .alert.new { border-left-color: #d9482b; }
 .alert.new small { color: #d9482b; font-weight: 800; }
+
+/* v0.27.0: kody z naklejek */
+.pluinp { font-size: 1.8rem; text-align: center; font-weight: 800; letter-spacing: .1em; }
+.plures { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: 14px; padding: .7rem .9rem; margin: .6rem 0; }
+.plures b { font-size: 1.4rem; }
+.plures p { margin: .4rem 0 0; font-size: .9rem; }
+.plures.ok { border-color: #2f9e5b; }
+.plures.warn { border-color: #f2b705; }

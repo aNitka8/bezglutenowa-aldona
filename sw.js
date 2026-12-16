@@ -1,5 +1,5 @@
-const CACHE = 'bga-0.26.0';
-const FILES = ['./', 'index.html', 'css/style.css', 'css/aldona.css', 'img/tlo.svg', 'js/data.js', 'js/foods.js', 'js/recipes2.js', 'js/micro.js', 'js/facts.js', 'js/images.js', 'js/products.js', 'js/backup.js', 'js/guide.js', 'js/flour.js', 'js/shop.js', 'js/voice.js', 'js/tracker.js', 'js/health.js', 'js/alerts.js', 'js/scan.js', 'js/barcode.js', 'js/app.js', 'manifest.webmanifest', 'icons/aldona.svg', 'icons/aldona-192.png', 'icons/aldona-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
+const CACHE = 'bga-0.27.0';
+const FILES = ['./', 'index.html', 'css/style.css', 'css/aldona.css', 'img/tlo.svg', 'js/data.js', 'js/foods.js', 'js/recipes2.js', 'js/micro.js', 'js/facts.js', 'js/images.js', 'js/products.js', 'js/backup.js', 'js/guide.js', 'js/flour.js', 'js/shop.js', 'js/voice.js', 'js/tracker.js', 'js/health.js', 'js/alerts.js', 'js/plu.js', 'js/scan.js', 'js/barcode.js', 'js/app.js', 'manifest.webmanifest', 'icons/aldona.svg', 'icons/aldona-192.png', 'icons/aldona-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

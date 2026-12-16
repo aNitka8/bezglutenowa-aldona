@@ -95,6 +95,7 @@
         quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
         quick('💡', 'Porady', 'Co mogę jeść i zasady', '#/know'),
         quick('🛡️', 'Czy to zdrowe?', 'Dodatki i wycofania', '#/health'),
+        quick('🍌', 'Kody z naklejek', 'Owoce, bio i GMO', '#/plu'),
         quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
         quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
@@ -489,10 +490,36 @@
         ext('🇵🇱 Wszystkie ostrzeżenia GIS (sanepid)', 'https://www.gov.pl/web/gis/ostrzezenia'), ext('🇪🇺 Unijny system alarmowy RASFF', 'https://webgate.ec.europa.eu/rasff-window/screen/search')),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj produkt'),
       h('p', { class: 'muted small' }, 'Po zeskanowaniu pod oceną glutenu zobaczysz część „Zdrowie”.'),
+      h('a', { class: 'btn ghost block lnk', href: '#/plu' }, '🍌 Kody z naklejek i GMO'),
       h('section', { class: 'kcard' }, h('h2', {}, '🧪 Dodatki, na które warto uważać'), inp, out),
       h('section', { class: 'kcard' }, h('h2', {}, 'Czego skan nie sprawdzi'), h('ul', {}, ['Ile metali ciężkich, pestycydów czy pleśni jest w tej konkretnej paczce.', 'Czy ta partia została wycofana. Sprawdź na stronie GIS.', 'Produktów, których nie ma w bazie. Wtedy użyj „Czytaj skład”.'].map(function (x) { return h('li', {}, x); }))),
       h('p', { class: 'muted small' }, 'Dozwolone dodatki mają ustalone bezpieczne ilości. Uwaga przy nich to zachęta do umiaru, nie dowód, że produkt szkodzi.'));
     draw();
+  }
+
+  /* ===== Kody z naklejek i GMO ===== */
+  function viewPlu() {
+    var inp = h('input', { class: 'inp pluinp', type: 'text', inputmode: 'numeric', maxlength: '6', placeholder: 'np. 4011', 'aria-label': 'Numer z naklejki' }), out = h('div', { 'aria-live': 'polite' });
+    function draw() {
+      out.innerHTML = '';
+      var r = WIW.plu(inp.value); if (!r) return;
+      add(out, h('div', { class: 'plures ' + r.kind }, h('b', {}, r.title), r.sub ? h('span', {}, r.sub) : null, h('p', {}, r.note)));
+    }
+    inp.addEventListener('input', draw);
+    function li(a, b) { return h('li', {}, h('b', {}, a + ' '), b); }
+    put(h('h1', {}, 'Kody z naklejek i GMO'),
+      h('p', { class: 'muted' }, 'Przepisz numer z naklejki na owocu lub warzywie.'), inp, out,
+      h('section', { class: 'kcard' }, h('h2', {}, '🔢 Jak czytać numer'), h('ul', {},
+        li('4 cyfry (zaczyna się od 3 lub 4):', 'zwykła uprawa.'),
+        li('5 cyfr, pierwsza 9:', 'uprawa ekologiczna (bio), bez GMO.'),
+        li('5 cyfr, pierwsza 8:', 'dawny pomysł na GMO, nieużywany. Nic nie znaczy.'),
+        li('3 cyfry:', 'zwykle kod do wagi w danym sklepie.'))),
+      h('section', { class: 'kcard' }, h('h2', {}, '🧬 Jak rozpoznać GMO'),
+        h('p', {}, 'W Unii Europejskiej żywność z GMO musi mieć to napisane na etykiecie, np. „genetycznie zmodyfikowany”. Czytaj skład, szczególnie przy soi, kukurydzy i oleju rzepakowym.'),
+        h('p', {}, 'Wyjątek: przypadkowa domieszka do 0,9% nie musi być oznaczona.'),
+        h('p', {}, 'Znak „bio” (zielony listek) oznacza, że GMO nie wolno było celowo użyć.'),
+        h('a', { class: 'btn block lnk', href: 'https://www.gov.pl/web/gis/zasady-znakowania-zywnosci-genetycznie-zmodyfikowanej', target: '_blank', rel: 'noopener' }, 'Zasady na stronie sanepidu')),
+      h('p', { class: 'muted small' }, 'Lista kodów: IFPS (międzynarodowa organizacja), stan z 1.12.2025. Nazwy odmian są po angielsku. Kody są dobrowolne, więc nie każdy sklep ich używa.'));
   }
 
   /* ===== W pobliżu ===== */
@@ -699,11 +726,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

@@ -46,6 +46,7 @@ window.WIW = window.WIW || {};
     });
     if (/utwardzon|uwodornion|hydrogenated|hydrog[ée]n[ée]/i.test(text)) add('bad', 'Tłuszcz utwardzony', 'Może zawierać tłuszcze trans, które szkodzą sercu.');
     if (/syrop glukozowo-fruktozowy|glucose-fructose|high fructose/i.test(text)) add('warn', 'Syrop glukozowo-fruktozowy', 'To dodany cukier. Łatwo zjeść go za dużo.');
+    if (/genetycznie (z)?modyfikowan|genetically modified|\bGMO\b/i.test(text.replace(/(bez|nie zawiera|wolne od|non|no)[\s-][^.,;()]{0,40}?(GMO|genetycznie (z)?modyfikowan\S*|genetically modified)/gi, ''))) add('warn', 'W składzie jest mowa o GMO', 'Przeczytaj dokładnie etykietę.');
     var lv = p.nutrient_levels || {}, n = p.nutriments || {};
     [['sugars', 'Dużo cukru'], ['salt', 'Dużo soli'], ['saturated-fat', 'Dużo tłuszczów nasyconych'], ['fat', 'Dużo tłuszczu']].forEach(function (x) {
       if (lv[x[0]] === 'high') add('warn', x[1], n[x[0] + '_100g'] != null ? (Math.round(n[x[0] + '_100g'] * 10) / 10).toString().replace('.', ',') + ' g w 100 g produktu.' : 'Według bazy.');
