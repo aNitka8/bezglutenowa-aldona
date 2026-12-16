@@ -132,3 +132,6 @@
 
 ## v0.24.0
 - Licznik: skan kodu kreskowego prosto do licznika, woda, wykres 7 dni, kalkulator celów.
+
+## v0.34.0
+- Informacje dnia na stronie startowej: bez ramki, mniejsze, rozwijane („więcej”).
