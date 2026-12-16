@@ -156,3 +156,6 @@
 
 ## v0.41.0
 - Dla cukrzyków (poradnik, WW przy przepisach), indeks glikemiczny, przechowywanie jedzenia.
+
+## v0.42.0
+- „Dobrze wiedzieć”: informacja, że treści pochodzą z internetu i nie sprawdzał ich lekarz.

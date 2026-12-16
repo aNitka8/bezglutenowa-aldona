@@ -48,7 +48,8 @@
       h('button', { class: 'btn', onclick: function () { if (deferred) deferred.prompt(); else toast('Użyj menu przeglądarki ⋮ → Dodaj do ekranu głównego'); } }, 'Dodaj na ekran główny'));
   }
   function disclaimer() {
-    return h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości odżywcze są orientacyjne. Zawsze sprawdzaj etykiety. Aplikacja nie zastępuje lekarza ani dietetyka.'));
+    return h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości odżywcze są orientacyjne. Zawsze sprawdzaj etykiety. Aplikacja nie zastępuje lekarza ani dietetyka.'),
+      h('p', {}, 'Informacje w aplikacji zebraliśmy z internetu i ogólnej wiedzy, a lekarz ich osobiście nie sprawdzał. Traktuj je jak życzliwą podpowiedź 🙂'));
   }
   function tile(c) {
     var n = all().filter(function (r) { return r.cat === c.k; }).length, ph = img(c.img);
