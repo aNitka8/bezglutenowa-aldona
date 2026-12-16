@@ -34,6 +34,8 @@
   }
   function plural(n, a, b, c) { if (n === 1) return a; var d = n % 10, t = n % 100; return d >= 2 && d <= 4 && (t < 12 || t > 14) ? b : c; }
   function img(id) { return WIW.imgs && WIW.imgs[id] ? 'img/' + id + '.jpg' : null; }
+  /* kolor kafelka dla przepisu bez zdjęcia */
+  function tint(r) { var i = WIW.cats.map(function (c) { return c.k; }).indexOf(r.cat); return 'tint t' + (i < 0 ? 0 : i); }
 
   /* ===== Start ===== */
   var deferred = null;
@@ -73,6 +75,8 @@
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('💡', 'Porady', 'Zasady diety', '#/know'),
+        quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
+        quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
         quick('📅', 'Plan', 'Tydzień posiłków', '#/plan'),
         quick('🛒', 'Zakupy', S.shop.filter(function (x) { return !x.done; }).length + ' do kupienia', '#/shop')),
@@ -84,7 +88,7 @@
   /* ===== Przepisy ===== */
   function recipeCard(r) {
     return h('a', { class: 'rcard', href: '#/recipe/' + r.id },
-      img(r.id) ? h('img', { class: 'rimg', src: img(r.id), alt: r.title, loading: 'lazy' }) : h('span', { class: 'rico' }, r.ico),
+      img(r.id) ? h('img', { class: 'rimg', src: img(r.id), alt: r.title, loading: 'lazy' }) : h('span', { class: 'rico ' + tint(r) }, r.ico),
       h('span', { class: 'rbody' }, h('b', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min · ' + r.serv + ' por.')),
       S.fav.indexOf(r.id) >= 0 ? h('span', { class: 'rfav' }, '★') : null);
   }
@@ -152,8 +156,8 @@
     var n = portions[id] || r.serv, c = WIW.imgs && WIW.imgs[r.id], pp = WIW.perPortion(r);
     var daySel = h('select', { class: 'inp sel' }, DAYS.map(function (d, i) { return h('option', { value: i }, d); }));
     put(h('a', { class: 'back', href: '#/recipes' }, '← Przepisy'),
-      c ? h('figure', { class: 'photo' }, h('img', { src: img(r.id), alt: r.title }), h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.src || 'Wikimedia Commons'))) : null,
-      h('div', { class: 'rhead' }, h('span', { class: 'rbig' }, r.ico), h('div', {}, h('h1', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min'))),
+      c ? h('figure', { class: 'photo' }, h('img', { src: img(r.id), alt: r.title }), h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.src || 'Wikimedia Commons'))) : h('div', { class: 'noph ' + tint(r), 'aria-hidden': 'true' }, h('span', {}, r.ico)),
+      h('div', { class: 'rhead' }, c ? h('span', { class: 'rbig' }, r.ico) : null, h('div', {}, h('h1', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min'))),
       h('div', { class: 'meta' },
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + ' ' + plural(n, 'porcja', 'porcje', 'porcji')), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         pp ? h('span', { class: 'nutri' }, '≈ ' + Math.round(pp[0]) + ' kcal / porcja') : null),
@@ -283,6 +287,45 @@
       h('p', { class: 'muted small' }, 'Producent może zmienić skład. Co jakiś czas sprawdź opakowanie jeszcze raz.'));
   }
 
+  /* ===== W pobliżu ===== */
+  function viewNear() {
+    function map(ico, label, query) { return h('a', { class: 'btn block lnk scanbtn', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), target: '_blank', rel: 'noopener' }, ico + ' ' + label); }
+    put(h('h1', {}, 'Bezglutenowe w pobliżu'), h('p', { class: 'muted' }, 'Otworzą się Mapy Google. Włącz w telefonie lokalizację, żeby pokazały Twoją okolicę.'),
+      map('🍽️', 'Restauracje', 'restauracja bezglutenowa'), map('🛒', 'Sklepy', 'sklep bezglutenowy'), map('🧁', 'Piekarnie i kawiarnie', 'piekarnia bezglutenowa'),
+      h('p', { class: 'muted small' }, 'Mapa pokazuje to, co sama znajdzie. Przed zamówieniem zapytaj obsługę i pokaż kartę dla kelnera.'),
+      h('a', { class: 'btn ghost lnk', href: '#/card' }, '📇 Karta dla kelnera'));
+  }
+
+  /* ===== Kopia danych ===== */
+  function viewBackup() {
+    var name = 'aldona-kopia-' + new Date().toISOString().slice(0, 10) + '.txt';
+    function file() { return new File([WIW.backup.make()], name, { type: 'text/plain' }); }
+    function download() {
+      var u = URL.createObjectURL(file()), l = h('a', { href: u, download: name });
+      document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+      toast('Zapisano w „Pobrane”');
+    }
+    var canSend = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.txt', { type: 'text/plain' })] }));
+    var pick = h('input', { class: 'inp', type: 'file', accept: '.txt,.json,text/plain,application/json' });
+    pick.addEventListener('change', function () {
+      var f = pick.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var b = WIW.backup.read(r.result);
+        if (!b) { toast('To nie jest kopia z tej aplikacji'); pick.value = ''; return; }
+        if (!confirm('Przywrócić kopię z dnia ' + String(b.date).slice(0, 10) + '? Zastąpi to, co jest teraz w aplikacji.')) { pick.value = ''; return; }
+        try { WIW.backup.restore(b); } catch (e) { toast('Nie udało się zapisać'); return; }
+        location.hash = ''; location.reload();
+      };
+      r.readAsText(f);
+    });
+    put(h('h1', {}, 'Kopia moich danych'), h('p', { class: 'muted' }, 'Zapisane produkty, ulubione, własne przepisy, licznik, plan i zakupy są tylko w tym telefonie. Zrób kopię, żeby ich nie stracić.'),
+      h('section', { class: 'kcard' }, h('h2', {}, '1. Zrób kopię'),
+        h('button', { class: 'btn block', onclick: download }, '💾 Zapisz plik w telefonie'),
+        canSend ? h('button', { class: 'btn block', onclick: function () { navigator.share({ files: [file()], title: 'Kopia danych Aldona' }).catch(function () {}); } }, '📤 Wyślij (np. na e-mail lub dysk)') : null),
+      h('section', { class: 'kcard' }, h('h2', {}, '2. Przywróć z kopii'), h('p', {}, 'Na nowym telefonie wybierz zapisany plik:'), pick));
+  }
+
   /* ===== Plan tygodnia ===== */
   function viewPlan() {
     var cols = DAYS.map(function (d, i) {
@@ -376,11 +419,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, backup: viewBackup }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

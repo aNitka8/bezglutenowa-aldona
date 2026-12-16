@@ -61,3 +61,8 @@
 
 ## v0.12.0
 - Nowa ikonka aplikacji: czapka kucharska i żółte „A”.
+
+## v0.13.0
+- „W pobliżu”: restauracje, sklepy i piekarnie bezglutenowe w Mapach Google.
+- „Kopia danych”: zapis i przywracanie z pliku.
+- Kolorowe kafelki przy przepisach bez zdjęć.

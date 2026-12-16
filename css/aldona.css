@@ -80,3 +80,14 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .scan-save .btn { flex: 1; margin: 6px 0 0; }
 .scan-save .btn.on { background: #f2b705; color: #14261b; }
 .scan-panel .row { background: #10262a; }
+
+/* v0.13.0: kolorowe kafelki zamiast brakujących zdjęć */
+.rico.tint { width: 64px; height: 64px; border-radius: 14px; font-size: 2.2rem; }
+.tint { background: linear-gradient(135deg, #ffe3a3, #f2b705); }
+.tint.t1 { background: linear-gradient(135deg, #ffd0b5, #ee8a5b); }
+.tint.t2 { background: linear-gradient(135deg, #ffc2b8, #e06055); }
+.tint.t3 { background: linear-gradient(135deg, #f0dcb8, #c99a5b); }
+.tint.t4 { background: linear-gradient(135deg, #f6c9e0, #c96a9b); }
+.tint.t5 { background: linear-gradient(135deg, #cdebb8, #6fae5a); }
+.noph { height: 150px; border-radius: 18px; display: grid; place-items: center; margin: .3rem 0 .8rem; box-shadow: var(--shadow); }
+.noph span { font-size: 4.5rem; width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
