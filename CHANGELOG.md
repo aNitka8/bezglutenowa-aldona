@@ -79,3 +79,6 @@
 
 ## v0.17.0
 - „Zamiast mąki”: przelicznik, do czego która mąka, 23 mąki i skrobie, mieszanki, inne zamienniki, źródła.
+
+## v0.18.0
+- „Zamiast mąki”: zakładki Ratunek, Miary i słoiki, Ciekawostki; więcej zastosowań, mieszanek i zamienników.

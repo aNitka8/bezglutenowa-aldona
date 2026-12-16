@@ -350,7 +350,7 @@
         count();
         add(box, card('Złote zasady', h('ul', {}, WIW.rules.map(function (r) { return h('li', {}, r); }))));
       },
-      use: function () { add(box, WIW.flours.map(function (f) { return card(f[0], h('p', {}, h('b', {}, f[1])), h('p', { class: 'muted' }, f[2])); })); },
+      use: function () { add(box, WIW.flours.concat(WIW.flourMore).map(function (f) { return card(f[0], h('p', {}, h('b', {}, f[1])), h('p', { class: 'muted' }, f[2])); })); },
       list: function () {
         add(box, WIW.flourList.map(function (gr) {
           return card(gr[0], gr[1].map(function (f) {
@@ -359,12 +359,27 @@
         }));
       },
       mix: function () {
-        add(box, WIW.mixes.map(function (m) { return card(m[0], h('p', {}, h('b', {}, m[1])), h('p', { class: 'muted' }, m[2])); }));
+        add(box, WIW.mixes.concat(WIW.mixesMore).map(function (m) { return card(m[0], h('p', {}, h('b', {}, m[1])), h('p', { class: 'muted' }, m[2])); }));
         if (findR('p3')) add(box, h('a', { class: 'btn block lnk', href: '#/recipe/p3' }, '🥣 Mąka uniwersalna w przepisach'));
       },
-      swap: function () { add(box, card('Czym zastąpić?', h('ul', {}, WIW.swaps.map(function (x) { return h('li', {}, h('b', {}, x[0]), ' → ' + x[1]); })))); }
+      help: function () {
+        add(box, card('Coś nie wyszło? Dotknij problemu', WIW.rescue.map(function (r) {
+          return h('details', { class: 'canrow' }, h('summary', {}, r[0]), h('p', {}, h('b', {}, 'Dlaczego: '), r[1]), h('p', {}, h('b', {}, 'Co zrobić: '), r[2]));
+        })));
+      },
+      store: function () {
+        add(box, card('⚖️ Ile waży szklanka (250 ml)', h('ul', { class: 'calc' }, WIW.cups.map(function (c) { return h('li', {}, h('b', {}, 'ok. ' + c[1] + ' g'), ' ' + c[0]); })),
+          h('p', { class: 'muted small' }, 'Zależy od firmy i grubości mielenia. Najpewniej ważyć.')));
+        add(box, card('🫙 Jak przechowywać', h('ul', {}, WIW.storage.map(function (x) { return h('li', {}, x); }))));
+      },
+      facts: function () {
+        var all = WIW.facts.reduce(function (l, g) { return l.concat(g[1]); }, []), i = Math.floor(Math.random() * all.length), text = h('p', { class: 'fact', 'aria-live': 'polite' }, all[i]);
+        add(box, card('💡 Czy wiesz, że…', text, h('button', { class: 'btn block', onclick: function () { i = (i + 1 + Math.floor(Math.random() * (all.length - 1))) % all.length; text.textContent = all[i]; } }, 'Pokaż inną ciekawostkę')));
+        add(box, WIW.facts.map(function (g) { return h('details', { class: 'kcard cancat' }, h('summary', {}, g[0] + ' (' + g[1].length + ')'), h('ul', {}, g[1].map(function (x) { return h('li', {}, x); }))); }));
+      },
+      swap: function () { add(box, card('Czym zastąpić?', h('ul', {}, WIW.swaps.concat(WIW.swapsMore).map(function (x) { return h('li', {}, h('b', {}, x[0]), ' → ' + x[1]); })))); }
     };
-    var tabs = h('div', { class: 'chips langs' }, [['calc', '🧮 Przelicznik'], ['use', '🍰 Do czego?'], ['list', '🌾 Wszystkie mąki'], ['mix', '🥣 Mieszanki'], ['swap', '🔁 Inne zamienniki']].map(function (t) {
+    var tabs = h('div', { class: 'chips langs' }, [['calc', '🧮 Przelicznik'], ['use', '🍰 Do czego?'], ['list', '🌾 Wszystkie mąki'], ['mix', '🥣 Mieszanki'], ['swap', '🔁 Inne zamienniki'], ['help', '🛠️ Ratunek'], ['store', '⚖️ Miary i słoiki'], ['facts', '💡 Ciekawostki']].map(function (t) {
       return h('button', { class: 'chip', 'data-t': t[0], onclick: function () { flourTab = t[0]; draw(); } }, t[1]);
     }));
     function draw() {

@@ -105,3 +105,5 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .calc b { font-size: 1.25rem; }
 .canrow summary::after { content: "▾"; float: right; color: var(--muted); }
 .canrow[open] summary::after { content: "▴"; }
+
+.fact { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
