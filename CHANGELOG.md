@@ -147,3 +147,6 @@
 
 ## v0.38.0
 - „Porady”: dział „Coś Ci dolega?” (niedobory i objawy, wyszukiwarka, uwaga o celiakii). Nie weryfikował specjalista.
+
+## v0.39.0
+- „Wiedza o jedzeniu”: ranking „Gdzie najwięcej?”, dzienne zapotrzebowanie (normy NIZP PZH 2024), duety w jedzeniu, jak nie tracić witamin.
