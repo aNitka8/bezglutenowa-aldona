@@ -73,3 +73,6 @@
 
 ## v0.15.0
 - „Czy mogę to jeść?” przeniesione do „Porad” (jeden kafelek mniej na pierwszej stronie).
+
+## v0.16.0
+- „Czy mogę to jeść?”: 472 produkty i dania w 14 działach, przeglądanie i szukanie.

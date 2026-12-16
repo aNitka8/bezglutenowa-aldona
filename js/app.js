@@ -294,18 +294,35 @@
   var ANSWER = { ok: '✅ TAK', no: '⛔ NIE', warn: '⚠️ SPRAWDŹ' };
   function viewCan() {
     var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. sos sojowy, piwo, kasza…', 'aria-label': 'Nazwa produktu' }), out = h('div', { 'aria-live': 'polite' });
+    var ICON = { ok: '✅', no: '⛔', warn: '⚠️' }, browse = h('div', {});
     function draw() {
       out.innerHTML = '';
-      if (WIW.plain(inp.value).length < 2) return;
+      var typed = WIW.plain(inp.value).length >= 2;
+      browse.hidden = typed;
+      if (!typed) return;
       var hits = WIW.ask(inp.value);
       if (!hits.length) { add(out, h('section', { class: 'kcard' }, h('p', {}, 'Nie mam tego na liście. Przeczytaj skład aparatem albo zeskanuj kod.'), h('button', { class: 'btn block', onclick: scanCode }, '🔍 Sprawdź produkt'))); return; }
-      add(out, hits.map(function (x) { return h('section', { class: 'kcard' }, h('div', { class: 'verdict ' + x.kind }, ANSWER[x.kind] + ' – ' + x.name), h('p', {}, x.why)); }));
+      /* jedna dokładna odpowiedź na górze, reszta w krótkiej liście */
+      var first = hits[0], sure = hits.length === 1 || WIW.plain(first.name) === WIW.plain(inp.value);
+      if (sure) add(out, h('section', { class: 'kcard' }, h('div', { class: 'verdict ' + first.kind }, ANSWER[first.kind] + ' – ' + first.name), h('p', {}, first.why)));
+      var rest = sure ? hits.slice(1) : hits;
+      if (rest.length) add(out, h('section', { class: 'kcard' }, h('h2', {}, sure ? 'Podobne' : 'Który masz na myśli?'), rest.map(row)));
     }
+    function row(x) { return h('details', { class: 'canrow ' + x.kind }, h('summary', {}, ICON[x.kind] + ' ' + x.name), h('p', {}, x.why)); }
+    WIW.canCats.forEach(function (c) {
+      var items = WIW.can.filter(function (x) { return x.cat === c[0]; });
+      var list = h('div', {}), d = h('details', { class: 'kcard cancat' }, h('summary', {}, c[0] + ' (' + items.length + ')'), list);
+      d.addEventListener('toggle', function () {
+        if (!d.open || list.firstChild) return;
+        [['no', '⛔ Nie'], ['warn', '⚠️ Sprawdź'], ['ok', '✅ Tak']].forEach(function (g) {
+          var some = items.filter(function (x) { return x.kind === g[0]; });
+          if (some.length) add(list, [h('h3', {}, g[1]), some.map(row)]);
+        });
+      });
+      add(browse, d);
+    });
     inp.addEventListener('input', draw);
-    var chips = h('div', { class: 'chips langs' }, ['sos sojowy', 'piwo', 'owies', 'kasza gryczana', 'wędlina', 'czekolada', 'lody', 'opłatek', 'wódka', 'drożdże'].map(function (w) {
-      return h('button', { class: 'chip', onclick: function () { inp.value = w; draw(); } }, w);
-    }));
-    put(h('h1', {}, 'Czy mogę to jeść?'), h('p', { class: 'muted' }, 'Wpisz nazwę albo dotknij przykładu.'), inp, chips, out,
+    put(h('h1', {}, 'Czy mogę to jeść?'), h('p', { class: 'muted' }, 'Wpisz nazwę albo wybierz dział. Na liście jest ' + WIW.can.length + ' ' + plural(WIW.can.length, 'produkt', 'produkty', 'produktów') + ' i dań.'), inp, out, browse,
       h('p', { class: 'muted small' }, 'To ogólne odpowiedzi. O konkretnym produkcie zawsze decyduje etykieta.'));
   }
 

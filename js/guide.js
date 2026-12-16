@@ -1,71 +1,124 @@
 /* „Czy mogę to jeść?” i ściągawka z mąk. Odpowiedzi ogólne; o konkretnym produkcie decyduje etykieta. */
 window.WIW = window.WIW || {};
 (function () {
-  /* [odpowiedź, nazwy po przecinku (pierwsza jest wyświetlana), wyjaśnienie] */
-  var T = 'ok', N = 'no', S = 'warn';
-  WIW.can = [
-    [N, 'pszenica,orkisz,płaskurka,samopsza,kamut,pszenżyto', 'To zboża z glutenem. Orkisz to też pszenica.'],
-    [N, 'żyto,mąka żytnia,chleb żytni', 'Żyto zawiera gluten, także na zakwasie.'],
-    [N, 'jęczmień,kasza jęczmienna,pęczak', 'Jęczmień zawiera gluten.'],
-    [N, 'kasza manna,kuskus,bulgur,semolina', 'To produkty z pszenicy.'],
-    [N, 'chleb zwykły,bułka,bagietka,bułka tarta', 'Z mąki pszennej lub żytniej. Szukaj wersji bezglutenowej.'],
-    [N, 'makaron zwykły,makaron pszenny,spaghetti zwykłe', 'Z pszenicy. Wybierz makaron ryżowy, kukurydziany lub gryczany z oznaczeniem.'],
-    [N, 'pierogi,naleśniki zwykłe,pizza zwykła,ciasto zwykłe,ciastka,pączki', 'Zwykle z mąki pszennej. Jedz tylko wersje bezglutenowe.'],
-    [N, 'panierka,schabowy,kotlet panierowany', 'Zwykła panierka to pszenica. Użyj mąki lub płatków kukurydzianych z oznaczeniem.'],
-    [N, 'opłatek,opłatek wigilijny,komunikant', 'Zwykły opłatek jest z pszenicy. Są opłatki o obniżonej lub zerowej zawartości glutenu – zapytaj w sklepie lub parafii.'],
-    [N, 'piwo,piwo jasne,piwo ciemne', 'Zwykłe piwo jest z jęczmienia lub pszenicy. Można tylko piwo z oznaczeniem „bezglutenowe”.'],
-    [N, 'kawa zbożowa,kawa inka', 'Zwykle z jęczmienia i żyta. Są wersje bezglutenowe z oznaczeniem.'],
-    [N, 'seitan,gluten pszenny', 'To sam gluten.'],
-    [N, 'słód,słód jęczmienny,ekstrakt słodowy', 'Najczęściej z jęczmienia.'],
-    [N, 'sos sojowy', 'Zwykły sos sojowy zawiera pszenicę. Można tamari lub sos z oznaczeniem „bezglutenowy”.'],
-    [N, 'żurek zwykły,barszcz biały,zakwas żytni', 'Zakwas jest z żyta. Można na zakwasie gryczanym z oznaczeniem.'],
-    [S, 'płatki owsiane,owies,owsianka,mąka owsiana', 'Tylko z oznaczeniem „bezglutenowy”. Nie każdy z celiakią toleruje owies.'],
-    [S, 'kasza gryczana,gryka,mąka gryczana', 'Gryka nie ma glutenu, ale bywa zanieczyszczona. Kupuj z oznaczeniem.'],
-    [S, 'kasza jaglana,proso,mąka jaglana', 'Proso nie ma glutenu, ale bywa zanieczyszczone. Kupuj z oznaczeniem.'],
-    [S, 'mąka ryżowa,mąka kukurydziana,mąka ziemniaczana,skrobia', 'Surowiec nie ma glutenu, ale w młynie może się zanieczyścić. Szukaj oznaczenia.'],
-    [S, 'komosa ryżowa,quinoa,amarantus,sorgo,teff', 'Naturalnie bez glutenu. Wybieraj z oznaczeniem.'],
-    [S, 'soczewica,ciecierzyca,fasola sucha,groch', 'Naturalnie bez glutenu. Zdarzają się ziarna zbóż: przebierz i przepłucz.'],
-    [S, 'makaron ryżowy,makaron kukurydziany,wafle ryżowe', 'Zwykle dobre, ale sprawdź skład i oznaczenie.'],
-    [S, 'wędlina,szynka,kiełbasa,parówki,pasztet', 'Mogą mieć dodatki z pszenicy. Czytaj skład.'],
-    [S, 'kostka rosołowa,bulion,przyprawy,mieszanka przypraw,vegeta', 'Często mają mąkę lub dodatki z pszenicy.'],
-    [S, 'keczup,musztarda,majonez,sos gotowy,dressing', 'Bywają zagęszczane mąką. Czytaj skład.'],
-    [S, 'zupa w proszku,danie instant,sos w proszku', 'Bardzo często zawiera pszenicę.'],
-    [S, 'czekolada,baton,cukierki', 'Może mieć słód, wafle lub ślady pszenicy.'],
-    [S, 'lody', 'Uwaga na ciasteczka, słód i wafelek.'],
-    [S, 'chipsy,frytki', 'W domu z ziemniaków są dobre. W sklepie czytaj skład, w barze zapytaj, czy olej nie jest wspólny z panierką.'],
-    [S, 'proszek do pieczenia,cukier waniliowy', 'Czasem z dodatkiem mąki. Kupuj z oznaczeniem.'],
-    [S, 'skrobia modyfikowana,błonnik,ekstrakt drożdżowy', 'Może pochodzić ze zboża z glutenem. Sprawdź, czy przy nazwie nie ma pszenicy lub jęczmienia.'],
-    [S, 'surimi,paluszki krabowe,paluszki rybne', 'Zwykle zawierają pszenicę.'],
-    [S, 'serek smakowy,jogurt smakowy,deser mleczny', 'Dodatki mogą zawierać zboża.'],
-    [S, 'ocet słodowy,likier,piwo smakowe', 'Może pochodzić z jęczmienia. Sprawdź.'],
-    [T, 'ryż,ryż biały,ryż brązowy', 'Naturalnie bez glutenu.'],
-    [T, 'ziemniaki,bataty,kukurydza', 'Naturalnie bez glutenu (świeże, bez gotowych sosów i panierki).'],
-    [T, 'mięso,kurczak,wołowina,wieprzowina,indyk', 'Świeże mięso nie ma glutenu. Uwaga na marynaty i panierkę.'],
-    [T, 'ryby,łosoś,dorsz,śledź', 'Świeże ryby nie mają glutenu. Uwaga na sosy i panierkę.'],
-    [T, 'jajka,mleko,masło,śmietana,jogurt naturalny,twaróg,ser żółty', 'Naturalne produkty bez dodatków są dobre.'],
-    [T, 'warzywa,owoce,sałata,pomidory,jabłka,banany', 'Świeże są bez glutenu.'],
-    [T, 'orzechy,migdały,pestki', 'Naturalne są dobre. Przy celiakii sprawdź, czy nie ma ostrzeżenia o śladach pszenicy.'],
-    [T, 'olej,oliwa,cukier,miód,sól', 'Nie zawierają glutenu.'],
-    [T, 'drożdże', 'Drożdże piekarskie, świeże i suszone, nie mają glutenu. Drożdże piwne już mogą.'],
-    [T, 'syrop glukozowy,maltodekstryna,dekstroza', 'Nawet z pszenicy są tak oczyszczone, że prawo UE uznaje je za bezpieczne.'],
-    [T, 'wino,cydr,wódka,whisky', 'Uznawane za bezglutenowe (destylacja usuwa gluten). Smakowe sprawdź.'],
-    [T, 'kawa,herbata,woda', 'Czyste są bez glutenu. Kawy smakowe i z automatu sprawdź.']
+  /* [dział, [[odpowiedź, nazwy po średniku, wyjaśnienie]]] */
+  WIW.canCats = [
+    ["🌾 Zboża i kasze", [
+      ["no", "pszenica; orkisz; płaskurka; samopsza; kamut; pszenżyto", "Zboże z glutenem. Orkisz to też pszenica."],
+      ["no", "żyto", "Żyto zawiera gluten."],
+      ["no", "jęczmień; kasza jęczmienna; pęczak", "Jęczmień zawiera gluten."],
+      ["no", "kasza manna; kuskus; bulgur; semolina; kasza kus-kus perłowa", "Produkt z pszenicy."],
+      ["no", "otręby pszenne; otręby żytnie; zarodki pszenne; płatki pszenne; płatki żytnie; płatki jęczmienne", "Ze zboża z glutenem."],
+      ["warn", "płatki owsiane; owies; otręby owsiane; owsianka instant", "Tylko z oznaczeniem „bezglutenowy”. Nie każdy z celiakią toleruje owies."],
+      ["warn", "kasza gryczana; kasza jaglana; komosa ryżowa (quinoa); amarantus; sorgo; teff; kasza kukurydziana; polenta", "Naturalnie bez glutenu, ale bywa zanieczyszczona. Kupuj z oznaczeniem."],
+      ["warn", "płatki kukurydziane; płatki śniadaniowe; granola; musli", "Często ze słodem jęczmiennym lub pszenicą. Szukaj oznaczenia."],
+      ["warn", "płatki ryżowe; płatki gryczane; płatki jaglane", "Kupuj z oznaczeniem „bezglutenowe”."],
+      ["ok", "ryż biały; ryż brązowy; ryż basmati; ryż jaśminowy; dziki ryż; ryż do risotto", "Naturalnie bez glutenu. Ryż z gotową przyprawą sprawdź."]
+    ]],
+    ["🥣 Mąki i zagęstniki", [
+      ["no", "mąka pszenna; mąka orkiszowa; mąka żytnia; mąka jęczmienna; mąka graham; mąka razowa pszenna", "Mąka ze zboża z glutenem."],
+      ["warn", "mąka ryżowa; mąka kukurydziana; mąka gryczana; mąka jaglana; mąka owsiana; mąka ziemniaczana; skrobia kukurydziana", "Kupuj z oznaczeniem, bo w młynie może się zanieczyścić."],
+      ["warn", "mąka z ciecierzycy; mąka migdałowa; mąka kokosowa; mąka z soczewicy; mąka kasztanowa; mąka sojowa", "Sam surowiec nie ma glutenu. Sprawdź oznaczenie."],
+      ["warn", "tapioka; maranta; babka płesznik (psyllium); guma ksantanowa; guma guar; siemię lniane mielone", "Dobre zamienniki glutenu. Sprawdź opakowanie."],
+      ["warn", "skrobia modyfikowana; błonnik spożywczy", "Jeśli pochodzi z pszenicy lub jęczmienia, musi to być napisane. Czytaj skład."],
+      ["warn", "skrobia pszenna bezglutenowa", "Tylko z oznaczeniem „bezglutenowy”. Przy alergii na pszenicę nie jedz."],
+      ["ok", "żelatyna; agar; pektyna", "Nie zawierają glutenu."]
+    ]],
+    ["🍞 Pieczywo i wypieki", [
+      ["no", "chleb pszenny; chleb żytni; chleb razowy; chleb orkiszowy; bułka; kajzerka; bagietka; ciabatta; chałka; rogal; croissant; pumpernikiel; chleb na zakwasie zwykły", "Z pszenicy lub żyta. Szukaj pieczywa bezglutenowego."],
+      ["no", "bułka tarta; grzanki; maca; pita; tortilla pszenna; chrupkie pieczywo zwykłe; focaccia; obwarzanek; precel; bajgiel", "Zwykle z mąki pszennej lub żytniej."],
+      ["no", "drożdżówka; pączek; faworki; eklerka; ptyś; ciasto francuskie; ciasto drożdżowe; ciasto kruche zwykłe; biszkopty zwykłe; herbatniki; wafle do lodów; piernik zwykły", "Z mąki pszennej. Jedz tylko wersje bezglutenowe."],
+      ["warn", "chleb bezglutenowy; bułki bezglutenowe; ciasto bezglutenowe", "Szukaj oznaczenia. W piekarni zapytaj, czy pieką osobno od zwykłej mąki."],
+      ["warn", "beza; kokosanki; sernik; tort; ciasto bez mąki", "Może być spód, posypka, proszek lub okruchy z mąki. Zapytaj o skład."],
+      ["warn", "tortilla kukurydziana; wafle ryżowe; wafle kukurydziane; chrupki kukurydziane", "Zwykle dobre, ale sprawdź skład i oznaczenie."]
+    ]],
+    ["🥟 Makarony i dania mączne", [
+      ["no", "makaron pszenny; spaghetti zwykłe; makaron jajeczny; lasagne; ravioli; tortellini; makaron udon; ramen; zupka chińska", "Z pszenicy."],
+      ["no", "pierogi; uszka; naleśniki zwykłe; krokiety; kopytka zwykłe; leniwe; gnocchi zwykłe; łazanki; pampuchy; racuchy zwykłe; gofry zwykłe; pizza zwykła; zapiekanka z bułki", "Zwykle z mąki pszennej. Jedz tylko wersje bezglutenowe."],
+      ["warn", "makaron ryżowy; makaron kukurydziany; makaron gryczany (soba); makaron sojowy; makaron z soczewicy", "Sprawdź skład. Soba często ma domieszkę pszenicy."],
+      ["warn", "kluski śląskie; pyzy; placki ziemniaczane; kartacze", "Często z dodatkiem mąki pszennej. Zapytaj lub zrób w domu."]
+    ]],
+    ["🥩 Mięso, ryby i wędliny", [
+      ["ok", "kurczak świeży; indyk; wołowina; wieprzowina; cielęcina; jagnięcina; kaczka; królik; dziczyzna; podroby świeże", "Świeże mięso nie ma glutenu. Uwaga na marynaty i panierkę."],
+      ["ok", "łosoś; dorsz; pstrąg; śledź świeży; makrela świeża; karp; tuńczyk świeży; krewetki; małże", "Świeże ryby i owoce morza nie mają glutenu."],
+      ["no", "schabowy; kotlet panierowany; kotlet mielony zwykły; pulpety zwykłe; ryba panierowana; paluszki rybne; nuggetsy; cordon bleu", "Panierka lub bułka w środku. Wersje bezglutenowe zrobisz w domu."],
+      ["warn", "szynka; kiełbasa; parówki; kabanosy; salami; pasztet; mielonka; boczek wędzony; polędwica wędzona; konserwa mięsna", "Mogą mieć dodatki z pszenicy. Czytaj skład."],
+      ["warn", "kaszanka; salceson; biała kiełbasa", "Kaszanka bywa z kaszą jęczmienną. Zawsze czytaj skład."],
+      ["warn", "surimi; paluszki krabowe; śledź w sosie; ryba w puszce; ryba wędzona; mięso marynowane; gyros; burger mięsny", "Sos, marynata lub wypełniacz mogą zawierać gluten."]
+    ]],
+    ["🧀 Nabiał i jajka", [
+      ["ok", "jajka; mleko; masło; śmietana; śmietanka; jogurt naturalny; kefir; maślanka; twaróg; mascarpone; ricotta", "Naturalne produkty bez dodatków są dobre."],
+      ["ok", "ser żółty; mozzarella; feta; parmezan; oscypek; ser kozi; ser pleśniowy", "Sery naturalne w kawałku są dobre. Tarte i marynowane sprawdź."],
+      ["warn", "serek topiony; serek smakowy; jogurt smakowy; jogurt z musli; deser mleczny; ser tarty; śmietana w sprayu; mleko smakowe", "Dodatki i zagęstniki mogą zawierać zboża."],
+      ["warn", "napój owsiany; napój ryżowy; napój sojowy; napój migdałowy; jogurt roślinny", "Owsiany tylko bezglutenowy. Inne mogą mieć słód jęczmienny."]
+    ]],
+    ["🥕 Warzywa, owoce, orzechy i strączki", [
+      ["ok", "ziemniaki; bataty; marchew; pomidory; ogórki; papryka; cebula; czosnek; kapusta; brokuł; kalafior; cukinia; dynia; buraki; szpinak; sałata; grzyby świeże; kukurydza", "Świeże warzywa nie mają glutenu."],
+      ["ok", "jabłka; gruszki; banany; truskawki; maliny; borówki; winogrona; pomarańcze; cytryny; awokado; owoce mrożone bez dodatków", "Świeże owoce nie mają glutenu."],
+      ["ok", "kapusta kiszona; ogórki kiszone", "Kiszonki z warzyw, soli i przypraw są dobre."],
+      ["warn", "soczewica; ciecierzyca; fasola sucha; groch; bób", "Naturalnie bez glutenu. Przebierz i przepłucz, bo zdarzają się ziarna zbóż."],
+      ["warn", "orzechy włoskie; orzechy laskowe; migdały; orzechy nerkowca; orzeszki ziemne; słonecznik; pestki dyni; sezam; rodzynki; suszone owoce", "Wybieraj bez ostrzeżenia o pszenicy. Prażone i w posypce sprawdź."],
+      ["warn", "frytki mrożone; puree w proszku; warzywa na patelnię z przyprawą; prażona cebulka; fasolka w puszce w sosie", "Bywają z mąką lub przyprawą z glutenem. Prażona cebulka zwykle jest w mące pszennej."],
+      ["warn", "tofu; tempeh; hummus gotowy; kotlety sojowe", "Naturalne tofu jest dobre. Marynowane i gotowe produkty sprawdź."],
+      ["no", "seitan; kotlety z glutenu pszennego", "To sam gluten."]
+    ]],
+    ["🧂 Sosy, przyprawy i dodatki", [
+      ["ok", "sól; pieprz; zioła świeże; zioła suszone pojedyncze; cynamon; papryka mielona; kurkuma; wanilia", "Czyste przyprawy bez mieszanek są dobre."],
+      ["ok", "olej; oliwa; smalec; cukier; miód; syrop klonowy; dżem; powidła", "Nie zawierają glutenu."],
+      ["ok", "ocet spirytusowy; ocet jabłkowy; ocet winny; ocet balsamiczny", "Są bez glutenu."],
+      ["ok", "drożdże świeże; drożdże suszone; soda oczyszczona", "Nie mają glutenu. Drożdże piwne to co innego."],
+      ["no", "sos sojowy; sos teriyaki; drożdże piwne", "Zawierają pszenicę lub jęczmień, chyba że są oznaczone jako bezglutenowe."],
+      ["warn", "sos tamari; miso; sos ostrygowy; sos rybny; sos Worcestershire; ocet słodowy", "Niektóre zawierają pszenicę lub jęczmień. Czytaj skład."],
+      ["warn", "keczup; musztarda; majonez; sos czosnkowy; dressing; sos pomidorowy gotowy; pesto; koncentrat pomidorowy; chrzan w słoiku; krem balsamiczny", "Bywają zagęszczane mąką. Czytaj skład."],
+      ["warn", "kostka rosołowa; bulion w proszku; przyprawa uniwersalna; przyprawa w płynie (maggi); mieszanka przypraw; curry w proszku; sos w proszku; zupa w proszku", "Często mają mąkę lub dodatki z pszenicy."],
+      ["warn", "proszek do pieczenia; cukier waniliowy; cukier puder; masło orzechowe; krem czekoladowy; posypka do ciast", "Czasem z dodatkiem zbóż. Sprawdź."],
+      ["ok", "syrop glukozowy; maltodekstryna; dekstroza; karmel (barwnik)", "Nawet z pszenicy są tak oczyszczone, że uznaje się je za bezpieczne."],
+      ["no", "słód jęczmienny; ekstrakt słodowy; gluten pszenny; białko pszenne", "Zawiera gluten."]
+    ]],
+    ["🍫 Słodycze i przekąski", [
+      ["no", "paluszki słone; krakersy zwykłe; delicje; wafelki; rurki waflowe; ciastka owsiane zwykłe; makowiec; szarlotka zwykła; chrupiące kulki zbożowe", "Zawierają mąkę ze zbóż z glutenem."],
+      ["warn", "czekolada; baton; cukierki; krówki; żelki; guma do żucia; lizaki; chałwa; marcepan; ptasie mleczko; galaretka; sezamki", "Może mieć słód, wafle, skrobię lub ślady pszenicy."],
+      ["warn", "lody; sorbet; budyń w proszku; kisiel; bita śmietana gotowa", "Uwaga na ciasteczka, słód, wafelek i zagęstniki."],
+      ["warn", "chipsy; nachos; popcorn gotowy", "Przyprawy mogą zawierać pszenicę."],
+      ["ok", "popcorn z ziaren w domu; domowa galaretka z owoców", "Same w sobie bez glutenu."]
+    ]],
+    ["🥤 Napoje", [
+      ["ok", "woda; kawa czarna; kawa ziarnista; herbata czarna; herbata zielona; sok 100%; cola; lemoniada; kakao naturalne", "Są bez glutenu."],
+      ["warn", "kawa smakowa; kawa z automatu; kakao rozpuszczalne; herbata smakowa; czekolada do picia; koktajl gotowy; napój izotoniczny", "Dodatki lub automat mogą zawierać gluten."],
+      ["no", "kawa zbożowa; kwas chlebowy; podpiwek; napój słodowy", "Zwykle z jęczmienia lub żyta."]
+    ]],
+    ["🍷 Alkohole", [
+      ["no", "piwo jasne; piwo ciemne; piwo pszeniczne; piwo bezalkoholowe zwykłe; radler", "Z jęczmienia lub pszenicy. Tylko z oznaczeniem „bezglutenowe”."],
+      ["ok", "wino; szampan; prosecco; cydr; wódka czysta; whisky; gin; rum; tequila; koniak; brandy", "Uznawane za bezglutenowe (destylacja usuwa gluten). Alkohol i tak z umiarem."],
+      ["warn", "likier; wódka smakowa; drink gotowy; grzaniec gotowy; nalewka kupna; piwo bezglutenowe", "Sprawdź dodatki i oznaczenie."]
+    ]],
+    ["🍽️ Na mieście", [
+      ["no", "kebab w bułce; hamburger w bułce; hot dog; zapiekanka z budki; gofry z budki; langosz", "Pieczywo i ciasto z pszenicy."],
+      ["warn", "frytki w barze; sushi; kebab na talerzu; sałatka w barze; lody z automatu; danie z grilla", "Zapytaj o sosy, marynaty, sos sojowy i wspólny olej lub ruszt."],
+      ["warn", "zupa w restauracji; sos w restauracji; gulasz w restauracji; kuchnia chińska; bufet; catering", "Często zagęszczane mąką. Pokaż kartę dla kelnera."]
+    ]],
+    ["🎄 Święta i domowe dania", [
+      ["no", "opłatek wigilijny; komunikant; kutia z pszenicą; uszka wigilijne; pierogi z kapustą i grzybami; karp w panierce; baba wielkanocna; mazurek zwykły; żurek zwykły; barszcz biały na zakwasie; tort zwykły", "Zawiera pszenicę lub żyto. Poszukaj wersji bezglutenowej. O opłatek i hostię zapytaj w parafii."],
+      ["warn", "barszcz czerwony; kapusta z grochem; bigos; gołąbki; rosół; grochówka; sałatka jarzynowa; śledź w oleju; kompot z suszu", "Uwaga na zasmażkę, kostki rosołowe, makaron, kiełbasę i gotowe dodatki."]
+    ]],
+    ["💊 Inne, o które warto zapytać", [
+      ["no", "ciastolina dla dzieci", "Zwykle z mąki pszennej. Ważne, gdy dziecko bierze ręce do buzi."],
+      ["warn", "leki; suplementy; witaminy w tabletkach; szminka; pasta do zębów", "Zapytaj farmaceutę i czytaj ulotkę. Nie odstawiaj leków samodzielnie."]
+    ]]
   ];
+  WIW.can = [];
+  WIW.canCats.forEach(function (c) { c[1].forEach(function (row) { row[1].split('; ').forEach(function (n) { WIW.can.push({ name: n, kind: row[0], why: row[2], cat: c[0] }); }); }); });
   WIW.plain = function (s) { return String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
   WIW.ask = function (q) {
     var p = WIW.plain(q); if (p.length < 2) return [];
     var hits = [];
-    WIW.can.forEach(function (row) {
-      var best = 0, name = '';
-      row[1].split(',').forEach(function (a) {
-        var x = WIW.plain(a), w = (' ' + x + ' '), s = x === p ? 4 : w.indexOf(' ' + p + ' ') >= 0 ? 3 : (' ' + p + ' ').indexOf(w) >= 0 ? 2 : w.indexOf(' ' + p) >= 0 ? 1 : 0;
-        if (s > best) { best = s; name = a; }
-      });
-      if (best) hits.push({ score: best, name: name, kind: row[0], why: row[2] });
+    WIW.can.forEach(function (it) {
+      var x = WIW.plain(it.name), w = ' ' + x + ' ';
+      var s = x === p ? 4 : w.indexOf(' ' + p + ' ') >= 0 ? 3 : w.indexOf(' ' + p) >= 0 ? 2 : (' ' + p + ' ').indexOf(w) >= 0 ? 1 : 0;
+      if (s) hits.push({ score: s, name: it.name, kind: it.kind, why: it.why });
     });
-    var best = Math.max.apply(null, hits.map(function (h) { return h.score; }).concat(0));
-    /* dokładna nazwa wygrywa; całe słowo wygrywa z samym początkiem („mąka” to nie „makaron”) */
-    return hits.filter(function (h) { return best === 4 ? h.score === 4 : best === 1 || h.score > 1; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 6);
+    hits.sort(function (a, b) { return b.score - a.score || a.name.localeCompare(b.name, 'pl'); });
+    return hits.slice(0, 40);
   };
   /* [do czego, czym zastąpić pszenną, wskazówka] */
   WIW.flours = [
