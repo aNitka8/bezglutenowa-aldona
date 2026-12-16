@@ -82,3 +82,6 @@
 
 ## v0.18.0
 - „Zamiast mąki”: zakładki Ratunek, Miary i słoiki, Ciekawostki; więcej zastosowań, mieszanek i zamienników.
+
+## v0.19.0
+- Napis na pierwszej stronie: „Aldonka dziś szykuje” (zamiast „Co dziś jemy?”).
