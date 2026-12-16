@@ -58,3 +58,6 @@
 
 ## v0.11.0
 - Zdjęcia przy kolejnych 53 przepisach (razem 62 ze 123), z autorem i licencją.
+
+## v0.12.0
+- Nowa ikonka aplikacji: czapka kucharska i żółte „A”.
