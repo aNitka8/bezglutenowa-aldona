@@ -16,3 +16,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/backup.js`: kopia danych (klucze `bga-v1`, `bga-prod`); nowy klucz w localStorage trzeba tu dopisać.
 - `js/guide.js`: słownik „Czy mogę to jeść?” i ściągawka z mąk (odpowiedzi ogólne, warto dać do przejrzenia dietetykowi).
 - `js/flour.js`: dane „Zamiast mąki” (proporcje szacunkowe, niesprawdzone w kuchni).
+- `js/shop.js`: działy i uwagi o glutenie na liście zakupów (rozpoznawanie po początkach słów).

@@ -88,3 +88,6 @@
 
 ## v0.20.0
 - Napis na pierwszej stronie: „Co Aldonka dziś szykuje?”.
+
+## v0.21.0
+- Zakupy: działy sklepu, podpowiedzi o glutenie, „Szybko dodaj”, pasek postępu, składniki z planu, wysyłanie listy, przycisk skanera.

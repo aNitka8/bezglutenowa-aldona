@@ -187,19 +187,62 @@
   }
 
   /* ===== Zakupy ===== */
-  function viewShop() {
-    var inp = h('input', { class: 'inp', placeholder: 'Dopisz produkt…', onkeydown: function (e) { if (e.key === 'Enter') addIt(); } });
-    function addIt() { var t = inp.value.trim(); if (!t) return; S.shop.push({ t: t, done: false }); save(); viewShop(); }
-    var list = h('ul', { class: 'shop' }, S.shop.map(function (x, i) {
+  var shopOpen = false;
+  function addShop(t) { if (S.shop.some(function (x) { return x.t.toLowerCase() === t.toLowerCase(); })) return false; S.shop.push({ t: t, done: false }); return true; }
+  function planToShop() {
+    var k = 0; Object.keys(S.plan).forEach(function (d) { (S.plan[d] || []).forEach(function (id) { var r = findR(id); if (!r) return; r.ing.forEach(function (i) { if (addShop(i)) k++; }); }); });
+    save(); return k;
+  }
+  function shopText() {
+    return 'Lista zakupów\n' + WIW.shopCats.map(function (c) {
+      var items = S.shop.filter(function (x) { return !x.done && WIW.shopCat(x.t) === c; });
+      return items.length ? '\n' + c + '\n' + items.map(function (x) { return '- ' + x.t; }).join('\n') : '';
+    }).join('');
+  }
+  function viewShop(keep) {
+    var y = window.scrollY;
+    function redraw() { save(); viewShop(true); }
+    var inp = h('input', { class: 'inp', placeholder: 'Dopisz produkt…', 'aria-label': 'Dopisz produkt', onkeydown: function (e) { if (e.key === 'Enter') addIt(); } });
+    function addIt() { var t = inp.value.trim(); if (!t) return; if (!addShop(t)) { toast('Już jest na liście'); return; } redraw(); }
+    function item(x) {
+      var note = WIW.shopNote(x.t);
       return h('li', { class: x.done ? 'done' : '' },
-        h('label', {}, h('input', { type: 'checkbox', checked: x.done ? 'checked' : null, onchange: function () { x.done = !x.done; save(); viewShop(); } }), h('span', {}, x.t)),
-        h('button', { class: 'x', 'aria-label': 'Usuń', onclick: function () { S.shop.splice(i, 1); save(); viewShop(); } }, '✕'));
-    }));
+        h('label', {}, h('input', { type: 'checkbox', checked: x.done ? 'checked' : null, onchange: function () { x.done = !x.done; redraw(); } }),
+          h('span', {}, x.t, note && !x.done ? h('small', { class: 'snote ' + note.kind }, note.text) : null)),
+        h('button', { class: 'x', 'aria-label': 'Usuń ' + x.t, onclick: function () { S.shop.splice(S.shop.indexOf(x), 1); redraw(); } }, '✕'));
+    }
+    var done = S.shop.filter(function (x) { return x.done; }), left = S.shop.length - done.length;
+    var quickBox = h('details', { class: 'kcard cancat', open: shopOpen ? 'open' : null }, h('summary', {}, '➕ Szybko dodaj (dotknij produktu)'),
+      WIW.shopQuick.map(function (g) {
+        return [h('h3', {}, g[0]), h('div', { class: 'chips langs' }, g[1].map(function (p) {
+          var on = S.shop.some(function (x) { return x.t.toLowerCase() === p.toLowerCase(); });
+          return h('button', { class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: function () {
+            if (on) S.shop = S.shop.filter(function (x) { return x.t.toLowerCase() !== p.toLowerCase(); }); else addShop(p);
+            redraw(); } }, p);
+        }))];
+      }));
+    quickBox.addEventListener('toggle', function () { shopOpen = quickBox.open; });
     put(h('h1', {}, 'Lista zakupów'), h('div', { class: 'addrow' }, inp, h('button', { class: 'btn', onclick: addIt }, 'Dodaj')),
-      S.shop.length ? list : h('p', { class: 'muted' }, 'Lista jest pusta. Dopisz produkt albo otwórz przepis i kliknij „Dodaj składniki do zakupów”.'),
+      quickBox,
+      S.shop.length ? h('div', { class: 'sprog' }, h('b', {}, left ? 'Do kupienia: ' + left : '🎉 Wszystko kupione!'), h('progress', { max: S.shop.length, value: done.length, 'aria-label': 'Ile już kupione' })) :
+        h('p', { class: 'muted' }, 'Lista jest pusta. Dopisz produkt, użyj „Szybko dodaj” albo weź składniki z przepisu.'),
+      WIW.shopCats.map(function (c) {
+        var items = S.shop.filter(function (x) { return !x.done && WIW.shopCat(x.t) === c; });
+        return items.length ? [h('h3', { class: 'shead' }, c), h('ul', { class: 'shop' }, items.map(item))] : null;
+      }),
+      done.length ? [h('h3', { class: 'shead' }, '✔️ Już w koszyku'), h('ul', { class: 'shop' }, done.map(item))] : null,
+      h('button', { class: 'btn block', onclick: scanCode }, '🔍 Sprawdź produkt w sklepie'),
+      h('button', { class: 'btn ghost block', onclick: function () { var k = planToShop(); toast(k ? 'Dodano z planu: ' + k : 'W planie nie ma nic nowego'); if (k) viewShop(true); } }, '📅 Dodaj składniki z planu tygodnia'),
+      left ? h('button', { class: 'btn ghost block', onclick: function () {
+        var t = shopText();
+        if (navigator.share) navigator.share({ title: 'Lista zakupów', text: t }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Lista skopiowana'); });
+        else toast('Ta przeglądarka nie pozwala wysłać listy');
+      } }, '📤 Wyślij listę (SMS, komunikator)') : null,
       S.shop.length ? h('div', { class: 'row' },
-        h('button', { class: 'btn ghost', onclick: function () { S.shop = S.shop.filter(function (x) { return !x.done; }); save(); viewShop(); } }, 'Usuń kupione'),
-        h('button', { class: 'btn ghost', onclick: function () { if (confirm('Wyczyścić całą listę?')) { S.shop = []; save(); viewShop(); } } }, 'Wyczyść wszystko')) : null);
+        h('button', { class: 'btn ghost', onclick: function () { S.shop = S.shop.filter(function (x) { return !x.done; }); redraw(); } }, 'Usuń kupione'),
+        h('button', { class: 'btn ghost', onclick: function () { if (confirm('Wyczyścić całą listę?')) { S.shop = []; redraw(); } } }, 'Wyczyść wszystko')) : null);
+    if (keep === true) window.scrollTo(0, y);
   }
 
   /* ===== Czy to ma gluten? ===== */

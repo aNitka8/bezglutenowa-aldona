@@ -107,3 +107,14 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .canrow[open] summary::after { content: "▴"; }
 
 .fact { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+
+/* v0.21.0: zakupy */
+.shead { margin: .9rem 0 .4rem; font-size: 1rem; }
+.shop .snote { display: block; font-size: .75rem; font-weight: 700; }
+.shop .snote.no { color: #b3341c; }
+.shop .snote.warn { color: #8a6100; }
+html[data-mode="dark"] .shop .snote.no { color: #ff9b85; }
+html[data-mode="dark"] .shop .snote.warn { color: #f2c94c; }
+.sprog { margin: .6rem 0; }
+.sprog progress { display: block; width: 100%; height: 12px; margin-top: .3rem; accent-color: var(--primary); }
+.cancat h3 + .chips { padding-top: .2rem; }
