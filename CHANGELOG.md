@@ -94,3 +94,6 @@
 
 ## v0.22.0
 - Zakupy: mikrofon do dyktowania produktów.
+
+## v0.23.0
+- Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
