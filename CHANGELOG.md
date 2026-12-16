@@ -98,6 +98,10 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.31.0
+- Na samej górze strony głównej: data, święto (lub najbliższe), przysłowie i porada dnia.
+- „Moje święta i daty” (`#/days`): własne coroczne wpisy.
+
 ## v0.30.0
 - „Moje produkty” jako notes zakupowy: szukanie, filtry, sklep i notatka, dodawanie ręczne, na listę zakupów, wysyłanie listy, przypomnienie po pół roku.
 

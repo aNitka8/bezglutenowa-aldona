@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var KEY = 'bga-v1';
-  var S = { shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, water: {}, profile: {}, mode: 'light', q: '', cat: 'Wszystkie' };
+  var S = { shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, water: {}, profile: {}, days: {}, mode: 'light', q: '', cat: 'Wszystkie' };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, water: S.water, profile: S.profile, mode: S.mode })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, water: S.water, profile: S.profile, days: S.days, mode: S.mode })); } catch (e) {} }
   function h(tag, attrs) {
     var el = document.createElement(tag);
     for (var k in (attrs || {})) {
@@ -87,9 +87,20 @@
     return h('section', { class: 'kcard trivia' }, h('h2', {}, '💡 Ciekawostka dnia'), p,
       h('button', { class: 'btn ghost', onclick: function () { i = (i + 1) % n; p.textContent = WIW.trivia[i]; } }, 'Następna ›'));
   }
+  function longDate(d) { return d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function todayCard() {
+    var t = WIW.today(new Date(), S.days), when = t.next && (t.next.days === 1 ? 'jutro' : 'za ' + t.next.days + ' ' + plural(t.next.days, 'dzień', 'dni', 'dni'));
+    return h('section', { class: 'today' },
+      h('small', {}, longDate(t.date)),
+      t.names.length ? h('b', { class: 'holiday' }, '🎉 Dziś: ' + t.names.join(', ')) : t.next ? h('b', {}, '📅 ' + t.next.names.join(', ') + ' – ' + when) : null,
+      h('p', { class: 'proverb' }, '„' + t.proverb + '”'),
+      h('p', {}, h('b', {}, 'Porada dnia: '), t.tip),
+      h('a', { href: '#/days' }, 'Moje święta i daty ›'));
+  }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(h('h1', { class: 'center' }, 'Co Aldonka dziś szykuje?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bezglutenowo'),
+      todayCard(),
       alertBanner(),
       h('button', { class: 'bigcheck', onclick: scanCode }, h('span', { class: 'bi' }, '🔍'), h('span', {}, h('b', {}, 'Sprawdź produkt'), h('small', {}, 'czy ma gluten?'))),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
@@ -624,6 +635,29 @@
       h('a', { class: 'btn ghost block lnk', href: '#/labels' }, '‹ Czytam etykiety'));
   }
 
+  /* ===== Moje święta ===== */
+  function viewDays() {
+    var M = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+    var name = h('input', { class: 'inp', type: 'text', maxlength: '60', placeholder: 'np. Dzień Przystojniaka, imieniny mamy', 'aria-label': 'Nazwa święta' });
+    var day = h('select', { class: 'inp', 'aria-label': 'Dzień' }, Array.apply(null, Array(31)).map(function (_, i) { return h('option', { value: i + 1 }, String(i + 1)); }));
+    var month = h('select', { class: 'inp', 'aria-label': 'Miesiąc' }, M.map(function (x, i) { return h('option', { value: i + 1 }, x); }));
+    var keys = Object.keys(S.days).sort();
+    put(h('h1', {}, 'Moje święta i daty'), h('p', { class: 'muted' }, 'Powtarzają się co roku. W ten dzień zobaczysz je na samej górze apki.'),
+      h('section', { class: 'kcard' }, h('h2', {}, '➕ Dodaj'), name, h('div', { class: 'dayrow' }, day, month),
+        h('button', { class: 'btn block', onclick: function () {
+          var t = name.value.trim(), d = +day.value, m = +month.value, x = new Date(2024, m - 1, d);
+          if (!t) { toast('Wpisz nazwę'); return; }
+          if (x.getMonth() !== m - 1) { toast('Nie ma takiej daty'); return; }
+          var k = WIW.dayKey(x); S.days[k] = S.days[k] ? S.days[k] + ', ' + t : t; save(); viewDays(); toast('Zapisane');
+        } }, 'Zapisz')),
+      h('section', { class: 'kcard' }, h('h2', {}, '📌 Zapisane'), keys.length ? h('ul', { class: 'shop' }, keys.map(function (k) {
+        var p = k.split('-');
+        return h('li', {}, h('label', {}, h('span', {}, +p[1] + ' ' + M[+p[0] - 1] + ': ' + S.days[k])),
+          h('button', { class: 'x', 'aria-label': 'Usuń ' + S.days[k], onclick: function () { if (confirm('Usunąć „' + S.days[k] + '”?')) { delete S.days[k]; save(); viewDays(); } } }, '✕'));
+      })) : h('p', { class: 'muted' }, 'Jeszcze nic.')),
+      h('a', { class: 'btn ghost block lnk', href: '#/' }, '‹ Strona główna'));
+  }
+
   /* ===== W pobliżu ===== */
   function viewNear() {
     function map(ico, label, query) { return h('a', { class: 'btn block lnk scanbtn', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), target: '_blank', rel: 'noopener' }, ico + ' ' + label); }
@@ -828,11 +862,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', eggs: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', eggs: 'check', days: 'home', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');
