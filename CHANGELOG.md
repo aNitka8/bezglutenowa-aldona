@@ -144,3 +144,6 @@
 
 ## v0.37.0
 - Ciekawostka dnia: wąski pasek zamiast dużej karteczki.
+
+## v0.38.0
+- „Porady”: dział „Coś Ci dolega?” (niedobory i objawy, wyszukiwarka, uwaga o celiakii). Nie weryfikował specjalista.

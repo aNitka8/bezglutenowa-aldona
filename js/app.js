@@ -342,10 +342,33 @@
   }
 
   /* ===== Porady i karta ===== */
+  function symptomBox() {
+    var out = h('div', {});
+    var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. skurcze, zmęczenie, włosy, magnez', 'aria-label': 'Szukaj objawu lub witaminy' });
+    function draw() {
+      /* bez ostatniej litery, żeby „włosy” znalazło też „włosów” */
+      var q = WIW.plain(inp.value).split(' ').filter(Boolean).map(function (w) { return w.length > 4 ? w.slice(0, -1) : w; });
+      var list = WIW.symptoms.filter(function (x) { var t = WIW.plain(x[0] + ' ' + x[1]); return q.every(function (w) { return t.indexOf(w) >= 0; }); });
+      out.innerHTML = '';
+      if (!list.length) add(out, h('p', { class: 'muted' }, 'Nie mam tego na liście. Wpisz jedno słowo, np. „włosy”. Jeśli coś Cię niepokoi, idź do lekarza.'));
+      add(out, list.map(function (x) {
+        return h('details', { class: 'canrow' }, h('summary', {}, x[0]), h('p', {}, h('b', {}, 'Możliwe objawy braku: '), x[1]), h('p', {}, h('b', {}, 'Gdzie jest: '), x[2]), h('p', {}, h('b', {}, 'Uwaga: '), x[3]));
+      }));
+    }
+    inp.addEventListener('input', draw);
+    draw();
+    return h('section', { class: 'kcard' }, h('h2', {}, '🩺 Coś Ci dolega?'),
+      h('p', { class: 'small' }, '🌾 ' + WIW.symptomCeliac),
+      h('p', { class: 'muted small' }, 'To ciekawostka, nie diagnoza. Te same objawy mają wiele przyczyn: zrób badania i porozmawiaj z lekarzem.'),
+      h('p', { class: 'small' }, '🚑 Ból w klatce, omdlenie, duszność, nierówne bicie serca albo nagłe drętwienie jednej strony ciała: dzwoń pod 112.'),
+      inp, out,
+      h('p', { class: 'muted small' }, 'Więcej: ', WIW.symptomLinks.map(function (l, i) { return [i ? ' · ' : '', h('a', { href: l[1], target: '_blank', rel: 'noopener' }, l[0])]; })));
+  }
   function viewKnow() {
     put(h('h1', {}, 'Porady'),
       h('a', { class: 'btn block lnk scanbtn', href: '#/can' }, '🔎 Czy mogę to jeść?'),
       h('a', { class: 'btn ghost lnk', href: '#/card' }, '📇 Karta dla kelnera'),
+      symptomBox(),
       WIW.knowledge.map(function (b) { return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); }))); }),
       h('h2', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.sources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); })),
       h('h2', {}, '📷 Autorzy zdjęć'), h('ul', { class: 'src' }, WIW.cats.map(function (c) { var p = WIW.imgs[c.img]; return p ? h('li', {}, h('a', { href: p.url, target: '_blank', rel: 'noopener' }, c.name + ': ' + p.author + ' (' + p.license + ')')) : null; })),
