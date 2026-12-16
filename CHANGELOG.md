@@ -100,7 +100,7 @@
 
 ## v0.26.0
 - Wiadomości o wycofanych produktach (ostrzeżenia GIS): czerwony pasek na stronie głównej i lista w „Zdrowie i wycofania”.
-- Lista pobierana skryptem `tools/gis.mjs` → `gis.json`. Automat (`tools/gis-workflow.yml`) jeszcze NIE włączony: czeka na uprawnienie `workflow`.
+- GitHub Actions (`.github/workflows/gis.yml`) pobiera listę dwa razy dziennie (`tools/gis.mjs` → `gis.json`).
 
 ## v0.25.0
 - „Zdrowie” po zeskanowaniu produktu i po sprawdzeniu składu: dodatki budzące zastrzeżenia, cukier/sól/tłuszcz, stopień przetworzenia, Nutri-Score, możliwe zanieczyszczenia typu produktu.
