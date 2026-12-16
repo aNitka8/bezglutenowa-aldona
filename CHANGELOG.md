@@ -163,6 +163,9 @@
 ## v0.42.1
 - „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
 
+## v0.46.0
+- Noc: ciemny turkus jak nagłówek, jaśniejsze fale, czytelniejszy przycisk na dolnym pasku.
+
 ## v0.45.0
 - Nowe, spokojniejsze tło: delikatne fale.
 

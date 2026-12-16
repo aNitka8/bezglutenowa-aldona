@@ -257,3 +257,9 @@ details.disc { padding: .45rem .8rem; }
 .vrow .inp { flex: 1; min-width: 0; }
 .vrow .btn.mic.small { font-size: 1.1rem; padding: .45rem .6rem; width: auto; }
 .vlive { display: block; }
+
+/* v0.46.0: noc w ciemnym turkusie, jaśniejsze fale */
+html[data-mode="dark"] { --bg: #10262c; --surface: #1a363d; --surface2: #244850; --line: #325a62; }
+html[data-mode="dark"] body { background-image: url(../img/tlo-noc.svg); }
+html[data-mode="dark"] .tabs a.on { color: #8fdbe4; }
+@media print { html[data-mode="dark"] body { background-image: none !important; } }
