@@ -76,6 +76,7 @@
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
         quick('💡', 'Porady', 'Co mogę jeść i zasady', '#/know'),
+        quick('🛡️', 'Czy to zdrowe?', 'Dodatki i wycofania', '#/health'),
         quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
         quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
@@ -289,12 +290,14 @@
       else if (r.maybe.length) add(out, h('div', { class: 'verdict warn' }, '⚠️ Sprawdź dokładnie przed zjedzeniem'));
       else add(out, h('div', { class: 'verdict ok' }, '✅ Nie znalazłam podejrzanych słów.'));
       if (r.maybe.length) add(out, h('h3', {}, 'Do sprawdzenia'), h('ul', { class: 'bad' }, r.maybe.map(li)));
+      add(out, WIW.healthBox({ ingredients_text_pl: ta.value }, true));
       add(out, h('p', { class: 'muted' }, 'To tylko szukanie słów, nie gwarancja. Pewność daje oznaczenie „bezglutenowy” lub przekreślony kłos.'));
     }
     put(h('h1', {}, 'Czy to ma gluten?'), h('p', { class: 'muted' }, 'Skieruj aparat na skład, a przeczytam go na żywo.'),
       h('button', { class: 'btn block scanbtn', onclick: scanText }, '📷 Czytaj skład aparatem'),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj kod kreskowy'),
       h('a', { class: 'btn ghost lnk', href: '#/products' }, '⭐ Moje produkty'),
+      h('a', { class: 'btn ghost lnk', href: '#/health' }, '🛡️ Zdrowie i wycofania'),
       h('a', { class: 'btn ghost lnk', href: '#/can' }, '🔎 Czy mogę to jeść?'),
       h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
       h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
@@ -447,6 +450,30 @@
     put(h('h1', {}, 'Czym zastąpić mąkę pszenną?'), h('p', { class: 'muted' }, 'Każdą mąkę i skrobię kupuj z oznaczeniem „bezglutenowa”.'), tabs, box,
       h('p', { class: 'muted small' }, 'Proporcje to punkt wyjścia. Mąki różnych firm zachowują się inaczej, więc pierwszy wypiek potraktuj jako próbę.'),
       h('details', { class: 'kcard' }, h('summary', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.flourSources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); }))));
+    draw();
+  }
+
+  /* ===== Zdrowie i wycofania ===== */
+  function viewHealth() {
+    function ext(label, href) { return h('a', { class: 'btn block lnk', href: href, target: '_blank', rel: 'noopener' }, label); }
+    var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. E250 lub aspartam', 'aria-label': 'Numer E lub nazwa dodatku' }), out = h('div', { 'aria-live': 'polite' });
+    var ICON = { bad: '🔴', warn: '🟡', info: 'ℹ️' };
+    function draw() {
+      out.innerHTML = '';
+      var q = WIW.plain(inp.value).replace(/^e (\d)/, 'e$1');
+      var list = WIW.additives.filter(function (a) { return !q || a[1].split(' ').indexOf(q) >= 0 || WIW.plain(a[2]).indexOf(q) >= 0; });
+      if (!list.length) { add(out, h('p', { class: 'muted' }, 'Tego dodatku nie mam na liście zastrzeżeń. To nie znaczy, że jest na pewno dobry dla każdego.')); return; }
+      add(out, list.map(function (a) { return h('details', { class: 'canrow', open: q ? 'open' : null }, h('summary', {}, ICON[a[0]] + ' ' + a[2]), h('p', {}, h('b', {}, a[1].toUpperCase().split(' ').join(', '))), h('p', {}, a[3])); }));
+    }
+    inp.addEventListener('input', draw);
+    put(h('h1', {}, 'Zdrowie i wycofania'),
+      h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj produkt'),
+      h('p', { class: 'muted small' }, 'Po zeskanowaniu pod oceną glutenu zobaczysz część „Zdrowie”.'),
+      h('section', { class: 'kcard' }, h('h2', {}, '🚨 Produkty wycofane'), h('p', {}, 'Aktualne ostrzeżenia są na stronach urzędowych. Porównaj nazwę, numer partii i datę na opakowaniu.'),
+        ext('🇵🇱 Ostrzeżenia GIS (sanepid)', 'https://www.gov.pl/web/gis/ostrzezenia'), ext('🇪🇺 Unijny system alarmowy RASFF', 'https://webgate.ec.europa.eu/rasff-window/screen/search')),
+      h('section', { class: 'kcard' }, h('h2', {}, '🧪 Dodatki, na które warto uważać'), inp, out),
+      h('section', { class: 'kcard' }, h('h2', {}, 'Czego skan nie sprawdzi'), h('ul', {}, ['Ile metali ciężkich, pestycydów czy pleśni jest w tej konkretnej paczce.', 'Czy ta partia została wycofana. Sprawdź na stronie GIS.', 'Produktów, których nie ma w bazie. Wtedy użyj „Czytaj skład”.'].map(function (x) { return h('li', {}, x); }))),
+      h('p', { class: 'muted small' }, 'Dozwolone dodatki mają ustalone bezpieczne ilości. Uwaga przy nich to zachęta do umiaru, nie dowód, że produkt szkodzi.'));
     draw();
   }
 
@@ -654,11 +681,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

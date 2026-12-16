@@ -5,7 +5,7 @@ window.WIW = window.WIW || {};
   var LIB = 'https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js';
   var SRI = 'sha384-ylLhng89kD62+PVK1cjm4rAYg69zDlGrbbSfAE2Eb8Xqf8RoAQCMcRoUXZh7pAPC';
   var API = 'https://world.openfoodfacts.org/api/v2/product/';
-  var FIELDS = '?fields=product_name,product_name_pl,brands,ingredients_text_pl,ingredients_text,allergens_tags,traces_tags,labels_tags,nutriments,serving_quantity';
+  var FIELDS = '?fields=product_name,product_name_pl,brands,ingredients_text_pl,ingredients_text,allergens_tags,traces_tags,labels_tags,nutriments,serving_quantity,additives_tags,nova_group,nutriscore_grade,nutrient_levels,ingredients_analysis_tags,categories_tags';
   var close = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -94,6 +94,7 @@ window.WIW = window.WIW || {};
         paint(j.kind, j.msg);
         info.appendChild(el('p', 'f-bad', (p.product_name_pl || p.product_name || 'Produkt bez nazwy') + (p.brands ? ' · ' + p.brands : '')));
         j.bad.slice(0, 5).forEach(function (i) { info.appendChild(el('p', '', '⛔ ' + i.why + ': „' + i.item.slice(0, 60) + '”')); });
+        info.appendChild(WIW.healthBox(p));
         if (j.text) info.appendChild(el('p', 'f-text', 'Skład: ' + j.text.replace(/_/g, '')));
         info.appendChild(el('p', 'f-text', 'Dane: Open Food Facts (baza tworzona przez użytkowników, może mieć błędy). Kod ' + code + '.'));
         mine_(code, p.product_name_pl || p.product_name, j.kind);

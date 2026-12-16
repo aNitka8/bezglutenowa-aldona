@@ -98,5 +98,9 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.25.0
+- „Zdrowie” po zeskanowaniu produktu i po sprawdzeniu składu: dodatki budzące zastrzeżenia, cukier/sól/tłuszcz, stopień przetworzenia, Nutri-Score, możliwe zanieczyszczenia typu produktu.
+- Nowa strona „Zdrowie i wycofania” (GIS, RASFF, wyszukiwarka numerów E).
+
 ## v0.24.0
 - Licznik: skan kodu kreskowego prosto do licznika, woda, wykres 7 dni, kalkulator celów.
