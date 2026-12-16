@@ -98,6 +98,9 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.29.0
+- „Kody na jajkach” (`#/eggs`) w „Czytam etykiety”: chów, kraj, województwo, wielkości.
+
 ## v0.28.0
 - Kafelek „Czytam etykiety” (znaczki i daty, kody z naklejek, zdrowie, skład).
 - „Teraz w sezonie” z przechowywaniem i „Ciekawostka dnia” na stronie głównej.

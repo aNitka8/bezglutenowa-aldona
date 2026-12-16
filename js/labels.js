@@ -82,3 +82,26 @@ window.WIW = window.WIW || {};
     'Pestki dyni to dobre źródło magnezu i cynku.'
   ];
 })();
+
+/* kody na jajkach, np. 1-PL-30091304 */
+(function () {
+  var HOW = [
+    ['ok', '0: ekologiczne', 'Kury z chowu ekologicznego: wybieg i ekologiczna pasza.'],
+    ['ok', '1: z wolnego wybiegu', 'Kury mogą w ciągu dnia wychodzić na zewnątrz.'],
+    ['info', '2: ściółkowe', 'Kury żyją w kurniku, bez klatek i bez wyjścia na dwór.'],
+    ['warn', '3: klatkowe', 'Kury żyją w klatkach.']
+  ];
+  var LANDS = { PL: 'Polska', DE: 'Niemcy', CZ: 'Czechy', SK: 'Słowacja', LT: 'Litwa', NL: 'Holandia', BE: 'Belgia', DK: 'Dania', FR: 'Francja', IT: 'Włochy', ES: 'Hiszpania', HU: 'Węgry', AT: 'Austria', UA: 'Ukraina', LV: 'Łotwa', EE: 'Estonia', RO: 'Rumunia', BG: 'Bułgaria' };
+  var REGIONS = { '02': 'dolnośląskie', '04': 'kujawsko-pomorskie', '06': 'lubelskie', '08': 'lubuskie', '10': 'łódzkie', '12': 'małopolskie', '14': 'mazowieckie', '16': 'opolskie', '18': 'podkarpackie', '20': 'podlaskie', '22': 'pomorskie', '24': 'śląskie', '26': 'świętokrzyskie', '28': 'warmińsko-mazurskie', '30': 'wielkopolskie', '32': 'zachodniopomorskie' };
+  WIW.eggHow = HOW;
+  /* zwraca { kind, title, lines } albo null, gdy nic nie wpisano */
+  WIW.egg = function (text) {
+    var m = /^([0-9])([A-Z]{2})?(\d*)$/.exec(String(text).toUpperCase().replace(/[^0-9A-Z]/g, ''));
+    if (!String(text).trim()) return null;
+    if (!m || !HOW[+m[1]]) return { kind: 'wait', title: 'Nie rozpoznaję tego kodu', lines: ['Kod zaczyna się od cyfry 0, 1, 2 lub 3, np. 1-PL-30091304.'] };
+    var h = HOW[+m[1]], lines = [h[2]];
+    if (m[2]) lines.push('Kraj: ' + (LANDS[m[2]] || m[2]) + '.');
+    if (m[2] === 'PL' && m[3].length >= 2 && REGIONS[m[3].slice(0, 2)]) lines.push('Ferma z województwa: ' + REGIONS[m[3].slice(0, 2)] + '.');
+    return { kind: h[0], title: h[1], lines: lines };
+  };
+})();

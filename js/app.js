@@ -535,6 +535,7 @@
       h('div', { class: 'quick' },
         quick('🔖', 'Znaczki i daty', 'Co znaczą na opakowaniu', '#/signs'),
         quick('🍌', 'Kody z naklejek', 'Owoce, bio i GMO', '#/plu'),
+        quick('🥚', 'Kody na jajkach', 'Jak żyła kura', '#/eggs'),
         quick('🛡️', 'Czy to zdrowe?', 'Dodatki i wycofania', '#/health'),
         quick('📷', 'Czytaj skład', 'Czy to ma gluten?', '#/check')));
   }
@@ -560,6 +561,21 @@
     put(h('h1', {}, 'Teraz w sezonie'), h('p', { class: 'muted' }, 'Polskie owoce i warzywa. Terminy są orientacyjne i zależą od pogody.'), sel, out,
       h('section', { class: 'kcard' }, h('h2', {}, '🧺 Jak przechowywać'), WIW.keep.map(function (x) { return h('p', {}, h('b', {}, x[0] + '. '), x[1]); })));
     draw(now);
+  }
+
+  /* ===== Kody na jajkach ===== */
+  function viewEggs() {
+    var inp = h('input', { class: 'inp pluinp', type: 'text', maxlength: '20', autocomplete: 'off', autocapitalize: 'characters', placeholder: '1-PL-30091304', 'aria-label': 'Kod ze skorupki jajka' }), out = h('div', { 'aria-live': 'polite' });
+    inp.addEventListener('input', function () {
+      out.innerHTML = '';
+      var r = WIW.egg(inp.value); if (!r) return;
+      add(out, h('div', { class: 'plures ' + r.kind }, h('b', {}, r.title), r.lines.map(function (x) { return h('p', {}, x); })));
+    });
+    put(h('h1', {}, 'Kody na jajkach'), h('p', { class: 'muted' }, 'Przepisz kod ze skorupki. Wystarczy sama pierwsza cyfra.'), inp, out,
+      h('section', { class: 'kcard' }, h('h2', {}, '🐔 Pierwsza cyfra'), h('ul', {}, WIW.eggHow.map(function (x) { return h('li', {}, h('b', {}, x[1] + '. '), x[2]); }))),
+      h('section', { class: 'kcard' }, h('h2', {}, '📏 Wielkość na pudełku'), h('ul', {}, ['S: małe, poniżej 53 g', 'M: średnie, 53–63 g', 'L: duże, 63–73 g', 'XL: bardzo duże, od 73 g'].map(function (x) { return h('li', {}, x); }))),
+      h('section', { class: 'kcard' }, h('h2', {}, '🧊 Przechowywanie'), h('p', {}, 'W domu trzymaj w lodówce. Nie myj przed schowaniem, umyj dopiero przed rozbiciem. Pękniętych nie kupuj.')),
+      h('a', { class: 'btn ghost block lnk', href: '#/labels' }, '‹ Czytam etykiety'));
   }
 
   /* ===== W pobliżu ===== */
@@ -766,11 +782,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', eggs: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');
