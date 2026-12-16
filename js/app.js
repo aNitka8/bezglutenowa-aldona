@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var KEY = 'bga-v1';
-  var S = { shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, mode: 'light', q: '', cat: 'Wszystkie' };
+  var S = { shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, water: {}, profile: {}, mode: 'light', q: '', cat: 'Wszystkie' };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, mode: S.mode })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, water: S.water, profile: S.profile, mode: S.mode })); } catch (e) {} }
   function h(tag, attrs) {
     var el = document.createElement(tag);
     for (var k in (attrs || {})) {
@@ -533,6 +533,76 @@
   function addLog(name, v, key) { key = key || dayKey(new Date()); (S.log[key] = S.log[key] || []).push({ name: name, v: v.map(function (x) { return Math.round(x * 100) / 100; }) }); save(); }
   function num(el) { return parseFloat(String(el.value).replace(',', '.')) || 0; }
   function goal(i) { return S.goals[i] || WIW.nutrients[i][2]; }
+  /* skan z licznika: pod wynikiem pole na gramy */
+  function scanToCounter(key) {
+    WIW.barcode(analyze, scanText, function () { if (location.hash === '#/counter') viewCounter(); }, function (p, code, kind) {
+      var v = WIW.fromOFF(p.nutriments), name = p.product_name_pl || p.product_name || 'Produkt ' + code;
+      var box = h('div', { class: 'scan-mine' });
+      if (!v) { add(box, h('p', { class: 'f-bad' }, 'Baza nie zna kalorii tego produktu. Wpisz go w „Coś innego”.')); return box; }
+      var g = h('input', { class: 'inp', type: 'number', inputmode: 'numeric', min: '1', max: '5000', value: +p.serving_quantity > 0 ? Math.round(+p.serving_quantity) : 100, 'aria-label': 'Ile gramów' }), pre = h('p', {});
+      function count() { var x = num(g); pre.textContent = x > 0 ? '= ' + Math.round(v[0] * x / 100) + ' kcal' : ''; }
+      g.addEventListener('input', count); count();
+      var btn = h('button', { class: 'btn block', onclick: function () {
+        var x = num(g); if (!(x > 0 && x <= 5000)) { pre.textContent = 'Wpisz, ile gramów zjadłaś.'; return; }
+        addLog(name + ' (' + fnum(x) + ' g)', v.map(function (n) { return n * x / 100; }), key);
+        btn.disabled = true; btn.textContent = '✔ Dodano do licznika'; } }, '➕ Dodaj do licznika');
+      add(box, [h('p', { class: 'f-bad' }, 'Ile gramów (lub ml) zjadłaś?'), g, pre, kind === 'no' ? h('p', { class: 'f-bad' }, '⛔ Uwaga: ten produkt ma gluten.') : null, btn]);
+      return box;
+    });
+  }
+
+  function waterCard(key) {
+    var n = S.water[key] || 0, g = S.goals.water || 8;
+    function set(x) { if (x > 0) S.water[key] = Math.min(30, x); else delete S.water[key]; save(); viewCounter(); }
+    var glasses = [];
+    for (var i = 0; i < Math.max(g, n); i++) glasses.push(h('button', { class: 'glass' + (i < n ? ' on' : ''), 'aria-label': 'Szklanka ' + (i + 1), 'aria-pressed': i < n ? 'true' : 'false', onclick: (function (k) { return function () { set(k + 1 === n ? k : k + 1); }; })(i) }, '🥛'));
+    return h('section', { class: 'kcard' }, h('h2', {}, '💧 Woda: ' + n + ' z ' + g + ' szklanek'), h('div', { class: 'glasses' }, glasses),
+      h('p', { class: 'muted small' }, n >= g ? '🎉 Cel wody na ten dzień osiągnięty!' : 'Zostało ' + (g - n) + ' (szklanka to 250 ml).'),
+      h('button', { class: 'btn', onclick: function () { set(n + 1); } }, '+ 1 szklanka'), h('button', { class: 'btn ghost', onclick: function () { set(n - 1); } }, '− 1'));
+  }
+
+  var weekMetric = 0;
+  function weekCard() {
+    var M = [['Kalorie', 0, 'kcal'], ['Białko', 1, 'g'], ['Cukry', 4, 'g'], ['Woda', null, 'szkl.']], m = M[weekMetric];
+    var days = [6, 5, 4, 3, 2, 1, 0].map(function (back) {
+      var d = new Date(shown.getFullYear(), shown.getMonth(), shown.getDate() - back), k = dayKey(d);
+      var val = m[1] === null ? S.water[k] || 0 : (S.log[k] || []).reduce(function (a, e) { return a + (e.v[m[1]] || 0); }, 0);
+      return { d: d, v: Math.round(val) };
+    });
+    var goalV = m[1] === null ? S.goals.water || 8 : goal(m[1]), top = Math.max.apply(null, days.map(function (x) { return x.v; }).concat(goalV, 1));
+    var used = days.filter(function (x) { return x.v > 0; }), avg = used.length ? Math.round(used.reduce(function (a, x) { return a + x.v; }, 0) / used.length) : 0;
+    return h('section', { class: 'kcard' }, h('h2', {}, '📊 Ostatnie 7 dni'),
+      h('div', { class: 'chips langs' }, M.map(function (x, i) { return h('button', { class: 'chip' + (i === weekMetric ? ' on' : ''), onclick: function () { weekMetric = i; viewCounter(); } }, x[0]); })),
+      h('div', { class: 'week' }, days.map(function (x) {
+        var label = x.d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }) + ': ' + x.v + ' ' + m[2];
+        return h('button', { class: 'wcol', title: label, 'aria-label': label, onclick: function () { shown = x.d; viewCounter(); window.scrollTo(0, 0); } },
+          h('span', { class: 'wval' }, x.v ? String(x.v) : ''), h('span', { class: 'wplot' }, h('i', { style: 'height:' + Math.round(x.v / top * 100) + '%' }), h('u', { style: 'bottom:' + Math.round(goalV / top * 100) + '%' })),
+          h('span', { class: 'wday' }, x.d.toLocaleDateString('pl-PL', { weekday: 'short' })));
+      })),
+      h('p', { class: 'muted small' }, 'Przerywana linia to cel: ' + goalV + ' ' + m[2] + '. ' + (avg ? 'Średnio w dniach z wpisami: ' + avg + ' ' + m[2] + '.' : 'Jeszcze brak wpisów w tym tygodniu.') + ' Dotknij słupka, żeby otworzyć ten dzień.'));
+  }
+
+  var calcOpen = false;
+  function needsCard() {
+    var p = S.profile;
+    function field(name, label, attrs) { var el = h('input', Object.assign({ class: 'inp', type: 'number', inputmode: 'numeric', value: p[name] || '' }, attrs)); el.addEventListener('input', function () { p[name] = el.value.replace(',', '.'); save(); show(); }); return h('label', { class: 'goal' }, label, el); }
+    function choice(name, label, opts) { var el = h('select', { class: 'inp' }, opts.map(function (o) { return h('option', { value: o[0], selected: String(p[name] || '') === o[0] ? 'selected' : null }, o[1]); })); el.addEventListener('change', function () { p[name] = el.value; save(); show(); }); return h('label', { class: 'goal' }, label, el); }
+    var res = h('div', { 'aria-live': 'polite' });
+    function show() {
+      res.innerHTML = '';
+      var r = WIW.needs(p);
+      if (!r) { add(res, h('p', { class: 'muted small' }, 'Uzupełnij wszystkie pola. Kalkulator jest dla osób dorosłych (od 18 lat).')); return; }
+      add(res, [h('ul', { class: 'calc' }, [['kalorie', r.kcal + ' kcal'], ['białko', r.protein + ' g'], ['tłuszcz', r.fat + ' g'], ['węglowodany', r.carbs + ' g'], ['woda', r.water + ' szklanek']].map(function (x) { return h('li', {}, h('b', {}, x[1]), ' ' + x[0]); })),
+        h('button', { class: 'btn block', onclick: function () { S.goals[0] = r.kcal; S.goals[1] = r.protein; S.goals[2] = r.carbs; S.goals[3] = r.fat; S.goals.water = r.water; calcOpen = false; save(); viewCounter(); toast('Ustawiono Twoje cele'); } }, 'Ustaw jako moje cele')]);
+    }
+    var d = h('details', { class: 'kcard', open: calcOpen ? 'open' : null }, h('summary', {}, '🧮 Policz cele dla mnie'),
+      choice('sex', 'Płeć', [['', 'wybierz…'], ['k', 'kobieta'], ['m', 'mężczyzna']]), field('age', 'Wiek (lata)'), field('weight', 'Waga (kg)'), field('height', 'Wzrost (cm)'),
+      choice('activity', 'Ile się ruszasz?', [['', 'wybierz…'], ['1.2', 'mało: praca siedząca'], ['1.375', 'trochę: ćwiczę 1–3 razy w tygodniu'], ['1.55', 'średnio: 3–5 razy w tygodniu'], ['1.725', 'dużo: prawie codziennie']]),
+      res, h('p', { class: 'muted small' }, 'To orientacyjne wyliczenie na utrzymanie wagi. W ciąży, przy karmieniu piersią, chorobach lub świeżo po rozpoznaniu celiakii ustal cele z lekarzem albo dietetykiem.'));
+    d.addEventListener('toggle', function () { calcOpen = d.open; });
+    show(); return d;
+  }
+
   function viewCounter() {
     if (!shown) shown = new Date();
     var key = dayKey(shown), today = key === dayKey(new Date()), list = S.log[key] || [];
@@ -558,7 +628,9 @@
       h('div', { class: 'daynav' }, h('button', { class: 'btn ghost', 'aria-label': 'Poprzedni dzień', onclick: function () { move(-1); } }, '‹'),
         h('b', {}, today ? 'Dzisiaj' : shown.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })),
         h('button', { class: 'btn ghost', 'aria-label': 'Następny dzień', onclick: function () { move(1); } }, '›')),
+      h('button', { class: 'btn block scanbtn', onclick: function () { scanToCounter(key); } }, '▥ Zeskanuj produkt do licznika'),
       h('section', { class: 'kcard' }, [0, 1, 2, 4, 3].map(bar)),
+      waterCard(key), weekCard(), needsCard(),
       WIW.groups.map(function (gr) { return h('section', { class: 'kcard' }, h('h2', {}, gr[0]), gr[1].map(bar)); }),
       h('p', { class: 'muted small' }, WIW.microNote),
       h('h2', {}, 'Zjedzone'),

@@ -18,3 +18,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/flour.js`: dane „Zamiast mąki” (proporcje szacunkowe, niesprawdzone w kuchni).
 - `js/shop.js`: działy i uwagi o glutenie na liście zakupów (rozpoznawanie po początkach słów).
 - `js/voice.js`: dyktowanie listy zakupów (Web Speech API, pl-PL; w Chrome nagranie przetwarza usługa Google).
+- `js/tracker.js`: wartości z Open Food Facts dla licznika i kalkulator celów (Mifflin–St Jeor, tylko dorośli).

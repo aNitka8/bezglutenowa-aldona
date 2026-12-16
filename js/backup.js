@@ -2,7 +2,7 @@
 window.WIW = window.WIW || {};
 (function () {
   var KEYS = ['bga-v1', 'bga-prod'];
-  var LISTS = ['shop', 'fav', 'mine'], MAPS = ['plan', 'log', 'goals'];
+  var LISTS = ['shop', 'fav', 'mine'], MAPS = ['plan', 'log', 'goals', 'water', 'profile'];
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   WIW.backup = {
     make: function () {

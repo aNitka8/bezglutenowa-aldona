@@ -5,7 +5,7 @@ window.WIW = window.WIW || {};
   var LIB = 'https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js';
   var SRI = 'sha384-ylLhng89kD62+PVK1cjm4rAYg69zDlGrbbSfAE2Eb8Xqf8RoAQCMcRoUXZh7pAPC';
   var API = 'https://world.openfoodfacts.org/api/v2/product/';
-  var FIELDS = '?fields=product_name,product_name_pl,brands,ingredients_text_pl,ingredients_text,allergens_tags,traces_tags,labels_tags';
+  var FIELDS = '?fields=product_name,product_name_pl,brands,ingredients_text_pl,ingredients_text,allergens_tags,traces_tags,labels_tags,nutriments,serving_quantity';
   var close = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -35,7 +35,7 @@ window.WIW = window.WIW || {};
   };
 
   /* analyze: z zakładki „Ma gluten?”; label(): przejście do czytania etykiety */
-  WIW.barcode = function (analyze, label, closed) {
+  WIW.barcode = function (analyze, label, closed, extra) {
     if (close) return;
     var box = el('div', 'scan'), video = el('video'), shade = el('div', 'scan-frame bars'), canvas = document.createElement('canvas');
     var top = el('div', 'scan-top', 'Ustaw kod kreskowy w ramce'), panel = el('div', 'scan-panel');
@@ -97,6 +97,7 @@ window.WIW = window.WIW || {};
         if (j.text) info.appendChild(el('p', 'f-text', 'Skład: ' + j.text.replace(/_/g, '')));
         info.appendChild(el('p', 'f-text', 'Dane: Open Food Facts (baza tworzona przez użytkowników, może mieć błędy). Kod ' + code + '.'));
         mine_(code, p.product_name_pl || p.product_name, j.kind);
+        if (extra) { info.prepend(extra(p, code, j.kind)); info.parentNode.scrollTop = 0; }
       }).catch(function () {
         if (alive && mine === req) { paint('warn', 'Nie mogę połączyć się z bazą. Sprawdź internet i dotknij „Następny produkt”.'); mine_(code, '', 'warn'); }
       });
