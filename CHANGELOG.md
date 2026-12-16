@@ -162,3 +162,6 @@
 
 ## v0.42.1
 - „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
+
+## v0.43.0
+- „Dobrze wiedzieć” zwinięte, rozwija się po dotknięciu.
