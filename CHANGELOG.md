@@ -141,3 +141,6 @@
 
 ## v0.36.0
 - Ciekawostka dnia: nowy wygląd (żółta karteczka „Czy wiesz, że…”).
+
+## v0.37.0
+- Ciekawostka dnia: wąski pasek zamiast dużej karteczki.
