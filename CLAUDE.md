@@ -15,3 +15,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/products.js`: zapisane produkty (localStorage `bga-prod`); zapis nie zmienia oceny z bazy.
 - `js/backup.js`: kopia danych (klucze `bga-v1`, `bga-prod`); nowy klucz w localStorage trzeba tu dopisać.
 - `js/guide.js`: słownik „Czy mogę to jeść?” i ściągawka z mąk (odpowiedzi ogólne, warto dać do przejrzenia dietetykowi).
+- `js/flour.js`: dane „Zamiast mąki” (proporcje szacunkowe, niesprawdzone w kuchni).

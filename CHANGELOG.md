@@ -76,3 +76,6 @@
 
 ## v0.16.0
 - „Czy mogę to jeść?”: 472 produkty i dania w 14 działach, przeglądanie i szukanie.
+
+## v0.17.0
+- „Zamiast mąki”: przelicznik, do czego która mąka, 23 mąki i skrobie, mieszanki, inne zamienniki, źródła.

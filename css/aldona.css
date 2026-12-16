@@ -98,3 +98,10 @@ body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); backg
 .canrow { border-bottom: 1px solid var(--line); }
 .canrow summary { font-weight: 600; padding: .45rem 0; list-style: none; }
 .canrow p { margin: 0 0 .5rem 1.6rem; font-size: .9rem; color: var(--muted); }
+
+/* v0.17.0: zamiast mąki */
+.calc { list-style: none; padding: 0; margin: .6rem 0; }
+.calc li { padding: .5rem .8rem; margin-bottom: .3rem; border-radius: 12px; background: var(--surface2); }
+.calc b { font-size: 1.25rem; }
+.canrow summary::after { content: "▾"; float: right; color: var(--muted); }
+.canrow[open] summary::after { content: "▴"; }

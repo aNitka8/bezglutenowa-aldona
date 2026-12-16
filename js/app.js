@@ -327,10 +327,55 @@
   }
 
   /* ===== Zamiast mąki pszennej ===== */
+  var flourTab = 'calc', flourType = 0, flourGrams = 250;
   function viewFlour() {
-    put(h('h1', {}, 'Czym zastąpić mąkę pszenną?'), h('p', { class: 'muted' }, 'Każdą mąkę i skrobię kupuj z oznaczeniem „bezglutenowa”.'),
-      findR('p3') ? h('a', { class: 'btn block lnk', href: '#/recipe/p3' }, '🥣 Przepis na domową mąkę uniwersalną') : null,
-      WIW.flours.map(function (f) { return h('section', { class: 'kcard' }, h('h2', {}, f[0]), h('p', {}, h('b', {}, f[1])), h('p', { class: 'muted' }, f[2])); }));
+    var box = h('div', {});
+    function card(title) { return h('section', { class: 'kcard' }, h('h2', {}, title), Array.prototype.slice.call(arguments, 1)); }
+    var views = {
+      calc: function () {
+        var inp = h('input', { class: 'inp', type: 'number', inputmode: 'numeric', min: '1', value: flourGrams, 'aria-label': 'Ile gramów mąki pszennej' }), res = h('div', { 'aria-live': 'polite' });
+        var types = h('div', { class: 'chips langs' }, WIW.calc.map(function (t, i) {
+          return h('button', { class: 'chip' + (i === flourType ? ' on' : ''), onclick: function () { flourType = i; draw(); } }, t.k);
+        }));
+        function count() {
+          var g = +inp.value, t = WIW.calc[flourType]; res.innerHTML = '';
+          if (!(g > 0 && g <= 20000)) return;
+          flourGrams = g;
+          var rows = t.mix.concat(t.gum ? [t.gum] : []).map(function (m) { var v = g * m[1] / 100; return h('li', {}, h('b', {}, fnum(v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' g'), ' ' + m[0]); });
+          add(res, [h('ul', { class: 'calc' }, rows), h('p', { class: 'muted' }, t.tip)]);
+        }
+        inp.addEventListener('input', count);
+        add(box, card('Ile czego zamiast mąki pszennej?', h('p', {}, '1. Co robisz?'), types, h('p', {}, '2. Ile gramów mąki pszennej jest w przepisie?'), inp,
+          h('p', { class: 'muted small' }, 'Szklanka mąki pszennej to około 160 g.'), res));
+        count();
+        add(box, card('Złote zasady', h('ul', {}, WIW.rules.map(function (r) { return h('li', {}, r); }))));
+      },
+      use: function () { add(box, WIW.flours.map(function (f) { return card(f[0], h('p', {}, h('b', {}, f[1])), h('p', { class: 'muted' }, f[2])); })); },
+      list: function () {
+        add(box, WIW.flourList.map(function (gr) {
+          return card(gr[0], gr[1].map(function (f) {
+            return h('details', { class: 'canrow' }, h('summary', {}, f[0]), h('p', {}, f[1]), h('p', {}, h('b', {}, 'Do czego: '), f[2]), h('p', {}, h('b', {}, 'Ile: '), f[3]));
+          }));
+        }));
+      },
+      mix: function () {
+        add(box, WIW.mixes.map(function (m) { return card(m[0], h('p', {}, h('b', {}, m[1])), h('p', { class: 'muted' }, m[2])); }));
+        if (findR('p3')) add(box, h('a', { class: 'btn block lnk', href: '#/recipe/p3' }, '🥣 Mąka uniwersalna w przepisach'));
+      },
+      swap: function () { add(box, card('Czym zastąpić?', h('ul', {}, WIW.swaps.map(function (x) { return h('li', {}, h('b', {}, x[0]), ' → ' + x[1]); })))); }
+    };
+    var tabs = h('div', { class: 'chips langs' }, [['calc', '🧮 Przelicznik'], ['use', '🍰 Do czego?'], ['list', '🌾 Wszystkie mąki'], ['mix', '🥣 Mieszanki'], ['swap', '🔁 Inne zamienniki']].map(function (t) {
+      return h('button', { class: 'chip', 'data-t': t[0], onclick: function () { flourTab = t[0]; draw(); } }, t[1]);
+    }));
+    function draw() {
+      box.innerHTML = '';
+      Array.prototype.forEach.call(tabs.children, function (c) { c.classList.toggle('on', c.getAttribute('data-t') === flourTab); });
+      views[flourTab]();
+    }
+    put(h('h1', {}, 'Czym zastąpić mąkę pszenną?'), h('p', { class: 'muted' }, 'Każdą mąkę i skrobię kupuj z oznaczeniem „bezglutenowa”.'), tabs, box,
+      h('p', { class: 'muted small' }, 'Proporcje to punkt wyjścia. Mąki różnych firm zachowują się inaczej, więc pierwszy wypiek potraktuj jako próbę.'),
+      h('details', { class: 'kcard' }, h('summary', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.flourSources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); }))));
+    draw();
   }
 
   /* ===== W pobliżu ===== */
