@@ -85,3 +85,6 @@
 
 ## v0.19.0
 - Napis na pierwszej stronie: „Aldonka dziś szykuje” (zamiast „Co dziś jemy?”).
+
+## v0.20.0
+- Napis na pierwszej stronie: „Co Aldonka dziś szykuje?”.

@@ -67,7 +67,7 @@
   function scanCode() { WIW.barcode(analyze, scanText, function () { if (location.hash === '#/products') viewProducts(); }); }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
-    put(h('h1', { class: 'center' }, 'Aldonka dziś szykuje'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bez glutenu'),
+    put(h('h1', { class: 'center' }, 'Co Aldonka dziś szykuje?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bez glutenu'),
       h('button', { class: 'bigcheck', onclick: scanCode }, h('span', { class: 'bi' }, '🔍'), h('span', {}, h('b', {}, 'Sprawdź produkt'), h('small', {}, 'czy ma gluten?'))),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
