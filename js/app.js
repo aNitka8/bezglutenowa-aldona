@@ -104,6 +104,7 @@
       todayCard(),
       alertBanner(),
       h('button', { class: 'bigcheck', onclick: scanCode }, h('span', { class: 'bi' }, '🔍'), h('span', {}, h('b', {}, 'Sprawdź produkt'), h('small', {}, 'czy ma gluten?'))),
+      h('a', { class: 'diablink', href: '#/diab' }, '🩸 Mam cukrzycę: informacje dla mnie →'),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
@@ -201,7 +202,7 @@
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + ' ' + plural(n, 'porcja', 'porcje', 'porcji')), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         pp ? h('span', { class: 'nutri' }, '≈ ' + Math.round(pp[0]) + ' kcal / porcja') : null),
       pp ? h('div', { class: 'macro' }, [1, 2, 4, 3].map(function (i) { return h('div', {}, h('b', {}, fnum(pp[i]) + ' g'), h('small', {}, WIW.nutrients[i][0])); })) : null,
-      pp ? WIW.nutri.dish(pp) : null,
+      pp ? WIW.nutri.dish(pp, r) : null,
       pp ? h('button', { class: 'btn block', onclick: function () { addLog(r.title + ' (1 porcja)', pp); toast('Dodano do licznika na dziś'); } }, '🍽️ Zjadłam 1 porcję – dodaj do licznika') : null,
       h('p', { class: 'alerg' }, r.own ? '⚠️ To Twój przepis. Sprawdź składniki w zakładce „Ma gluten?”.' : '🌾 Produkty kupne wybieraj z oznaczeniem „bezglutenowy”, także jeśli przepis tego nie przypomina.'),
       h('h2', {}, 'Składniki'),
@@ -900,11 +901,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', eggs: 'check', days: 'home', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know', top: 'know', daily: 'know', duos: 'know', cooking: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', season: 'home', eggs: 'check', days: 'home', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know', top: 'know', daily: 'know', duos: 'know', cooking: 'know', diab: 'know', gi: 'know', store: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, backup: viewBackup, can: viewCan, flour: viewFlour, top: function () { WIW.nutri.top(p[1]); }, daily: WIW.nutri.daily, duos: WIW.nutri.duos, cooking: WIW.nutri.cooking }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, backup: viewBackup, can: viewCan, flour: viewFlour, top: function () { WIW.nutri.top(p[1]); }, daily: WIW.nutri.daily, duos: WIW.nutri.duos, cooking: WIW.nutri.cooking, diab: WIW.care.diab, gi: WIW.care.gi, store: WIW.care.store }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');

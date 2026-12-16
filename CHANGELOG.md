@@ -153,3 +153,6 @@
 
 ## v0.40.0
 - Przepisy: widoczna tabela „Ile daje jedna porcja” (% dziennego zapotrzebowania, kobieta / mężczyzna) zamiast zwiniętej listy witamin.
+
+## v0.41.0
+- Dla cukrzyków (poradnik, WW przy przepisach), indeks glikemiczny, przechowywanie jedzenia.
