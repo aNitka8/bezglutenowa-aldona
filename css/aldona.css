@@ -251,3 +251,9 @@ details.disc { padding: .45rem .8rem; }
 .disc summary::-webkit-details-marker { display: none; }
 .disc summary::after { content: ' ▾'; }
 .disc[open] summary::after { content: ' ▴'; }
+
+/* mikrofon przy polach przepisu */
+.vrow { display: flex; gap: .4rem; align-items: flex-start; }
+.vrow .inp { flex: 1; min-width: 0; }
+.vrow .btn.mic.small { font-size: 1.1rem; padding: .45rem .6rem; width: auto; }
+.vlive { display: block; }

@@ -163,5 +163,8 @@
 ## v0.42.1
 - „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
 
+## v0.44.0
+- Mikrofon w „Moim przepisie”: można mówić zamiast pisać.
+
 ## v0.43.0
 - „Dobrze wiedzieć” zwinięte, rozwija się po dotknięciu.
