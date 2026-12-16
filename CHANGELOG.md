@@ -98,6 +98,9 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.30.0
+- „Moje produkty” jako notes zakupowy: szukanie, filtry, sklep i notatka, dodawanie ręczne, na listę zakupów, wysyłanie listy, przypomnienie po pół roku.
+
 ## v0.29.0
 - „Kody na jajkach” (`#/eggs`) w „Czytam etykiety”: chów, kraj, województwo, wielkości.
 

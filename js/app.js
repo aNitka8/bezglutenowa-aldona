@@ -96,7 +96,7 @@
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
-        quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
+        quick('⭐', 'Moje produkty', WIW.products.count() ? 'Zapisane: ' + WIW.products.count() : 'Mój notes zakupowy', '#/products'),
         quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
         quick('💡', 'Porady', 'Co mogę jeść i zasady', '#/know'),
         quick('🏷️', 'Czytam etykiety', 'Kody, znaczki, zdrowie', '#/labels'),
@@ -360,19 +360,65 @@
   }
 
   /* ===== Moje produkty ===== */
+  var prodFilter = 'all', prodQ = '';
   function viewProducts() {
-    var list = WIW.products.list();
-    function section(title, ok) {
-      var items = list.filter(function (p) { return p.ok === ok; });
-      return h('section', { class: 'kcard' }, h('h2', {}, title), items.length ? h('ul', { class: 'shop' }, items.map(function (p) {
-        return h('li', {}, h('label', {}, h('span', {}, p.name, h('small', { class: 'muted' }, ' · ' + p.code + ' · ' + p.d))),
-          h('button', { class: 'x', 'aria-label': 'Usuń ' + p.name, onclick: function () { if (confirm('Usunąć „' + p.name + '” z listy?')) { WIW.products.del(p.code); viewProducts(); } } }, '✕'));
-      })) : h('p', { class: 'muted' }, 'Jeszcze nic.'));
+    var list = WIW.products.list(), out = h('div', { 'aria-live': 'polite' }), open = {};
+    var FILTERS = [['all', 'Wszystkie'], ['ok', '👍 Mogę'], ['no', '👎 Nie'], ['old', '🔄 Do sprawdzenia']];
+    function count(f) { return list.filter(function (p) { return match(p, f); }).length; }
+    function match(p, f) { return f === 'all' || (f === 'ok' && p.ok) || (f === 'no' && !p.ok) || (f === 'old' && p.old); }
+    function redo() { list = WIW.products.list(); draw(); }
+    function card(p) {
+      var shop = h('input', { class: 'inp', type: 'text', value: p.shop, placeholder: 'np. Biedronka', 'aria-label': 'Sklep' });
+      var note = h('textarea', { class: 'inp', rows: '2', placeholder: 'np. smaczny, drogi, tylko ten smak', 'aria-label': 'Notatka' }); note.value = p.note;
+      function keep() { WIW.products.update(p.code, { shop: shop.value.trim(), note: note.value.trim() }); }
+      shop.addEventListener('change', keep); note.addEventListener('change', keep);
+      var d = h('details', { class: 'kcard prod ' + (p.ok ? 'ok' : 'no'), open: open[p.code] ? 'open' : null },
+        h('summary', {}, h('b', {}, (p.ok ? '👍 ' : '👎 ') + p.name), h('small', { class: 'muted' }, [p.shop, p.old ? '🔄 sprawdź ponownie' : ''].filter(Boolean).join(' · '))),
+        h('p', { class: 'muted small' }, 'Sprawdzone: ' + p.d + (p.manual ? ' · dodane ręcznie' : ' · kod ' + p.code)),
+        h('label', {}, 'Sklep', shop), h('label', {}, 'Notatka', note),
+        h('div', { class: 'prodbtns' },
+          p.ok ? h('button', { class: 'btn ghost', onclick: function () { var k = addShop(p.name); save(); toast(k ? 'Dodano do zakupów' : 'Już jest na liście'); } }, '🛒 Na zakupy') : null,
+          h('button', { class: 'btn ghost', onclick: function () { if (!p.ok && !confirm('Na pewno przenieść do „mogę jeść”?')) return; keep(); WIW.products.update(p.code, { ok: !p.ok }); redo(); } }, p.ok ? '👎 Jednak nie' : '👍 Jednak mogę'),
+          h('button', { class: 'btn ghost', onclick: function () { keep(); WIW.products.checked(p.code); toast('Zapisano dzisiejszą datę'); redo(); } }, '✓ Skład sprawdzony dziś'),
+          h('button', { class: 'btn ghost', onclick: function () { if (confirm('Usunąć „' + p.name + '” z listy?')) { WIW.products.del(p.code); redo(); } } }, '🗑 Usuń')));
+      d.addEventListener('toggle', function () { open[p.code] = d.open; });
+      return d;
     }
-    put(h('h1', {}, 'Moje produkty'), h('p', { class: 'muted' }, 'Produkty sprawdzone kodem kreskowym i zapisane. Lista jest tylko w tym telefonie.'),
-      h('button', { class: 'btn block', onclick: scanCode }, '▥ Skanuj kolejny produkt'),
-      section('👍 Mogę jeść', true), section('👎 Nie kupuję', false),
-      h('p', { class: 'muted small' }, 'Producent może zmienić skład. Co jakiś czas sprawdź opakowanie jeszcze raz.'));
+    var chips = h('div', { class: 'prodchips' });
+    function draw() {
+      chips.innerHTML = ''; out.innerHTML = '';
+      FILTERS.forEach(function (f) { add(chips, h('button', { class: 'btn ghost' + (prodFilter === f[0] ? ' on' : ''), onclick: function () { prodFilter = f[0]; draw(); } }, f[1] + ' (' + count(f[0]) + ')')); });
+      var q = WIW.plain(prodQ.trim()), items = list.filter(function (p) { return match(p, prodFilter) && (!q || WIW.plain(p.name + ' ' + p.shop + ' ' + p.note).indexOf(q) >= 0); });
+      if (!items.length) { add(out, h('p', { class: 'muted' }, list.length ? 'Nic tu nie pasuje.' : 'Jeszcze nic. Zeskanuj produkt albo dodaj go ręcznie.')); return; }
+      items.forEach(function (p) { add(out, card(p)); });
+    }
+    var search = h('input', { class: 'inp', type: 'search', value: prodQ, placeholder: '🔎 Szukaj: nazwa, sklep, notatka', 'aria-label': 'Szukaj w moich produktach' });
+    search.addEventListener('input', function () { prodQ = search.value; draw(); });
+    var nn = h('input', { class: 'inp', type: 'text', placeholder: 'nazwa, np. chleb gryczany', 'aria-label': 'Nazwa produktu' }),
+      ns = h('input', { class: 'inp', type: 'text', placeholder: 'sklep (niekoniecznie)', 'aria-label': 'Sklep' }),
+      nt = h('input', { class: 'inp', type: 'text', placeholder: 'notatka (niekoniecznie)', 'aria-label': 'Notatka' });
+    function manual(ok) {
+      if (!nn.value.trim()) { toast('Wpisz nazwę'); return; }
+      if (!WIW.products.add(nn.value.trim(), ok, ns.value.trim(), nt.value.trim())) { toast('Nie udało się zapisać'); return; }
+      prodFilter = 'all'; prodQ = ''; viewProducts(); toast('Zapisane');
+    }
+    function send() {
+      var good = WIW.products.list().filter(function (p) { return p.ok; });
+      if (!good.length) { toast('Brak produktów „mogę jeść”'); return; }
+      var t = 'Produkty, które mogę jeść (skład może się zmienić):\n' + good.map(function (p) { return '- ' + p.name + (p.shop ? ' (' + p.shop + ')' : ''); }).join('\n');
+      if (navigator.share) navigator.share({ title: 'Moje produkty', text: t }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Lista skopiowana'); });
+      else toast('Ta przeglądarka nie pozwala wysłać listy');
+    }
+    put(h('h1', {}, 'Moje produkty'), h('p', { class: 'muted' }, 'Twój notes zakupowy. Lista jest tylko w tym telefonie.'),
+      h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj produkt'),
+      h('details', { class: 'kcard' }, h('summary', {}, '➕ Dodaj ręcznie (bez kodu)'), nn, ns, nt,
+        h('div', { class: 'prodbtns' }, h('button', { class: 'btn', onclick: function () { manual(true); } }, '👍 Mogę jeść'), h('button', { class: 'btn ghost', onclick: function () { manual(false); } }, '👎 Nie kupuję'))),
+      search, chips, out,
+      h('button', { class: 'btn ghost block', onclick: send }, '📤 Wyślij listę „mogę jeść”'),
+      h('a', { class: 'btn ghost block lnk', href: '#/backup' }, '💾 Zrób kopię listy'),
+      h('p', { class: 'muted small' }, 'Producent może zmienić skład. Po pół roku apka przypomni, żeby spojrzeć na etykietę jeszcze raz.'));
+    draw();
   }
 
   /* ===== Czy mogę to jeść? ===== */

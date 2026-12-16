@@ -170,3 +170,13 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .seasonlist { display: flex; flex-wrap: wrap; gap: .4rem; }
 .seasonlist span { border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; }
 .trivia p { font-size: 1rem; }
+
+/* v0.30.0: moje produkty */
+.prod { border-left: 6px solid #2f9e5b; }
+.prod.no { border-left-color: #d9482b; }
+.prod summary small { display: block; font-weight: 400; }
+.prod label { display: block; font-size: .8rem; font-weight: 700; margin-top: .4rem; }
+.prod textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.prodbtns, .prodchips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.prodbtns .btn, .prodchips .btn { flex: 1 1 auto; padding: .5rem .7rem; font-size: .85rem; }
+.prodchips .on { background: #1c6f7a; color: #fff; }
