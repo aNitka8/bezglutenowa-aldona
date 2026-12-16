@@ -74,9 +74,8 @@
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
-        quick('🔎', 'Czy mogę jeść?', 'Wpisz nazwę', '#/can'),
         quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
-        quick('💡', 'Porady', 'Zasady diety', '#/know'),
+        quick('💡', 'Porady', 'Co mogę jeść i zasady', '#/know'),
         quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
         quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('📇', 'Karta dla kelnera', '21 języków', '#/card'),
@@ -248,6 +247,7 @@
   /* ===== Porady i karta ===== */
   function viewKnow() {
     put(h('h1', {}, 'Porady'),
+      h('a', { class: 'btn block lnk scanbtn', href: '#/can' }, '🔎 Czy mogę to jeść?'),
       h('a', { class: 'btn ghost lnk', href: '#/card' }, '📇 Karta dla kelnera'),
       WIW.knowledge.map(function (b) { return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); }))); }),
       h('h2', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.sources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); })),
@@ -448,7 +448,7 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', can: 'check', flour: 'know', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', can: 'know', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });

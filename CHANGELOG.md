@@ -70,3 +70,6 @@
 ## v0.14.0
 - „Czy mogę to jeść?”: wyszukiwarka produktów (tak / nie / sprawdź).
 - „Zamiast mąki”: czym zastąpić mąkę pszenną.
+
+## v0.15.0
+- „Czy mogę to jeść?” przeniesione do „Porad” (jeden kafelek mniej na pierwszej stronie).
