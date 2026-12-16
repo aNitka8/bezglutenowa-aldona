@@ -163,6 +163,9 @@
 ## v0.42.1
 - „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
 
+## v0.45.0
+- Nowe, spokojniejsze tło: delikatne fale.
+
 ## v0.44.0
 - Mikrofon w „Moim przepisie”: można mówić zamiast pisać.
 

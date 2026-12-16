@@ -25,8 +25,8 @@ html[data-mode="light"] { --surface2: #e3eceb; --line: #d3dcd8; --text: #1b2e29;
 .goal { display: block; font-size: .85rem; margin-top: .5rem; }
 summary { cursor: pointer; font-weight: 800; }
 
-/* v0.4.0: wzór w tle zamiast kratki */
-body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); background-size: 240px 240px; }
+/* wzór w tle zamiast kratki (od v0.45.0: delikatne fale) */
+body, html[data-mode="dark"] body { background-image: url(../img/tlo.svg); background-size: 60px 30px; }
 @media print { body { background-image: none !important; } }
 
 /* v0.5.1: mniejsza, biała druga linia nagłówka */
