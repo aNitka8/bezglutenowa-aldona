@@ -9,6 +9,7 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 ## Budowa
 - `js/data.js` przepisy, `js/facts.js` porady, słowniki glutenu, karta; `js/images.js` autorzy zdjęć; `js/app.js` widoki; `css/aldona.css` wygląd (na bazie `css/style.css`).
 - Po zmianie podbij `CACHE` w `sw.js`.
+- `js/recipes2.js`, `js/recipes3.js`: przepisy z gramaturą (razem 200; nowe nie były gotowane na próbę).
 - `js/foods.js`: tabela produktów i gramatura przepisów. Nowy przepis wymaga wpisu w `WIW.grams`.
 - `js/scan.js`: odczyt składu aparatem; biblioteka z jsDelivr w stałej wersji z sumą kontrolną (SRI).
 - `js/barcode.js`: kod kreskowy (@zxing/browser 0.1.5 z SRI) + Open Food Facts (limit 15 zapytań/min). Zielony wynik tylko przy oznaczeniu „bez glutenu”.

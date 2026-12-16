@@ -298,7 +298,7 @@
   }
 
   /* ===== Czy to ma gluten? ===== */
-  function hit(list, t) { for (var i = 0; i < list.length; i++) if (list[i][0].some(function (w) { return t.indexOf(w) >= 0; })) return list[i][1]; return null; }
+  function hit(list, t) { for (var i = 0; i < list.length; i++) if (list[i][0].some(function (w) { return w === 'sos' ? /(^|[^a-ząćęłńóśźż])sos/.test(t) : t.indexOf(w) >= 0; })) return list[i][1]; return null; }
   function analyze(text) {
     var bad = [], maybe = [], n = 0;
     text.toLowerCase().split(/[,;\n().:]+/).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (it) {

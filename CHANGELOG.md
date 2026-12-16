@@ -98,6 +98,9 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.33.0
+- 77 nowych przepisów (razem 200, `js/recipes3.js`); „łosoś” nie jest już brany za sos.
+
 ## v0.32.0
 - Święto na każdy dzień roku i imieniny na karcie „Dzisiaj”; „Kalendarz świąt” z wyborem dnia (`js/days.js`).
 
