@@ -89,13 +89,14 @@
   }
   function longDate(d) { return d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function todayCard() {
-    var t = WIW.today(new Date(), S.days), when = t.next && (t.next.days === 1 ? 'jutro' : 'za ' + t.next.days + ' ' + plural(t.next.days, 'dzień', 'dni', 'dni'));
+    var t = WIW.today(new Date(), S.days), who = t.saints ? t.saints.split(', ') : [];
     return h('section', { class: 'today' },
       h('small', {}, longDate(t.date)),
-      t.names.length ? h('b', { class: 'holiday' }, '🎉 Dziś: ' + t.names.join(', ')) : t.next ? h('b', {}, '📅 ' + t.next.names.join(', ') + ' – ' + when) : null,
+      t.names.length ? h('b', { class: 'holiday' }, '🎉 ' + t.names.slice(0, 3).join(' · ')) : null,
+      who.length ? h('details', {}, h('summary', {}, '🎂 Imieniny: ' + who.slice(0, 3).join(', ') + (who.length > 3 ? '…' : '')), h('p', {}, t.saints)) : null,
       h('p', { class: 'proverb' }, '„' + t.proverb + '”'),
       h('p', {}, h('b', {}, 'Porada dnia: '), t.tip),
-      h('a', { href: '#/days' }, 'Moje święta i daty ›'));
+      h('a', { href: '#/days' }, 'Kalendarz świąt ›'));
   }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
@@ -642,7 +643,19 @@
     var day = h('select', { class: 'inp', 'aria-label': 'Dzień' }, Array.apply(null, Array(31)).map(function (_, i) { return h('option', { value: i + 1 }, String(i + 1)); }));
     var month = h('select', { class: 'inp', 'aria-label': 'Miesiąc' }, M.map(function (x, i) { return h('option', { value: i + 1 }, x); }));
     var keys = Object.keys(S.days).sort();
-    put(h('h1', {}, 'Moje święta i daty'), h('p', { class: 'muted' }, 'Powtarzają się co roku. W ten dzień zobaczysz je na samej górze apki.'),
+    var pick = h('input', { class: 'inp', type: 'date', 'aria-label': 'Wybierz dzień' }), found = h('div', { 'aria-live': 'polite' });
+    function show(d) {
+      found.innerHTML = '';
+      var who = WIW.names[WIW.dayKey(d)];
+      add(found, h('p', {}, h('b', {}, longDate(d))));
+      add(found, h('ul', {}, WIW.holidays(d, S.days).map(function (x) { return h('li', {}, x); })));
+      if (who) add(found, h('p', { class: 'muted small' }, 'Imieniny: ' + who));
+    }
+    var now = new Date(); pick.value = now.getFullYear() + '-' + WIW.dayKey(now);
+    pick.addEventListener('change', function () { var p = pick.value.split('-'); if (p.length === 3) show(new Date(+p[0], p[1] - 1, +p[2])); });
+    show(now);
+    put(h('h1', {}, 'Kalendarz świąt'), h('section', { class: 'kcard' }, h('h2', {}, '🔎 Sprawdź dzień'), pick, found),
+      h('p', { class: 'muted' }, 'Własne daty powtarzają się co roku i w ten dzień są pierwsze na górze apki.'),
       h('section', { class: 'kcard' }, h('h2', {}, '➕ Dodaj'), name, h('div', { class: 'dayrow' }, day, month),
         h('button', { class: 'btn block', onclick: function () {
           var t = name.value.trim(), d = +day.value, m = +month.value, x = new Date(2024, m - 1, d);
@@ -655,6 +668,7 @@
         return h('li', {}, h('label', {}, h('span', {}, +p[1] + ' ' + M[+p[0] - 1] + ': ' + S.days[k])),
           h('button', { class: 'x', 'aria-label': 'Usuń ' + S.days[k], onclick: function () { if (confirm('Usunąć „' + S.days[k] + '”?')) { delete S.days[k]; save(); viewDays(); } } }, '✕'));
       })) : h('p', { class: 'muted' }, 'Jeszcze nic.')),
+      h('p', { class: 'muted small' }, 'Święta nietypowe nie są oficjalne i w różnych kalendarzach bywają różne. Źródła: webp.pl, drukatek.pl, rodzicielskieinspiracje.pl; imieniny: Wikipedia (CC BY-SA).'),
       h('a', { class: 'btn ghost block lnk', href: '#/' }, '‹ Strona główna'));
   }
 

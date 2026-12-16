@@ -98,6 +98,9 @@
 ## v0.23.0
 - Hasło na pierwszej stronie: „Smacznie, zdrowo, bezglutenowo”.
 
+## v0.32.0
+- Święto na każdy dzień roku i imieniny na karcie „Dzisiaj”; „Kalendarz świąt” z wyborem dnia (`js/days.js`).
+
 ## v0.31.0
 - Na samej górze strony głównej: data, święto (lub najbliższe), przysłowie i porada dnia.
 - „Moje święta i daty” (`#/days`): własne coroczne wpisy.

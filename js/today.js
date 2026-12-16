@@ -46,11 +46,13 @@ window.WIW = window.WIW || {};
       if (WIW.dayKey(m) === key) out.push(x[1]);
     });
     if (FIXED[key]) out.push(FIXED[key]);
+    var day = (WIW.daysData || {})[key];
+    var stem = function (n) { return n.toLowerCase().replace(/międzynarodowy|światowy|ogólnopolski|narodowy|dzień|święto/g, '').replace(/\s+/g, ' ').trim().slice(0, 9); };
+    (day ? day[0] : []).forEach(function (n) { if (!out.some(function (o) { return stem(o) === stem(n); })) out.push(n + (day[1] ? ' (święto od apki)' : '')); });
     return out;
   };
   WIW.today = function (now, own) {
-    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()), n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), next = null;
-    for (var i = 1; i <= 366 && !next; i++) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i), h = WIW.holidays(x, own); if (h.length) next = { days: i, date: x, names: h }; }
-    return { date: d, names: WIW.holidays(d, own), next: next, proverb: PROVERBS[n % PROVERBS.length], tip: TIPS[n % TIPS.length] };
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()), n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    return { date: d, names: WIW.holidays(d, own), saints: (WIW.names || {})[WIW.dayKey(d)] || '', proverb: PROVERBS[n % PROVERBS.length], tip: TIPS[n % TIPS.length] };
   };
 })();
