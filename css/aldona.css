@@ -195,3 +195,11 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .today a { display: inline-block; font-weight: 700; color: inherit; }
 .dayrow { display: flex; gap: .5rem; }
 .dayrow .inp { flex: 1; }
+
+/* kafelki jako małe okrągłe ikonki */
+.quick { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem .3rem; }
+.qtile { align-items: center; text-align: center; gap: .3rem; background: none; border: 0; box-shadow: none; padding: 0; color: inherit; }
+.qtile .qi { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; font-size: 1.6rem; background: var(--surface); border: 1px solid rgba(28,111,122,.35); box-shadow: 0 2px 8px rgba(28,111,122,.14); transition: transform .12s; }
+.qtile:active .qi { transform: scale(.92); }
+.qtile b { font-size: .72rem; line-height: 1.2; font-weight: 700; }
+.qtile small { display: none; }

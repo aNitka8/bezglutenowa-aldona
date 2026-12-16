@@ -135,3 +135,6 @@
 
 ## v0.34.0
 - Informacje dnia na stronie startowej: bez ramki, mniejsze, rozwijane („więcej”).
+
+## v0.35.0
+- Kafelki: małe okrągłe ikonki z podpisem (4 w rzędzie).
