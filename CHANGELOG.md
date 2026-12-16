@@ -138,3 +138,6 @@
 
 ## v0.35.0
 - Kafelki: małe okrągłe ikonki z podpisem (4 w rzędzie).
+
+## v0.36.0
+- Ciekawostka dnia: nowy wygląd (żółta karteczka „Czy wiesz, że…”).
