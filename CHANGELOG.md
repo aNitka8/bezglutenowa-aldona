@@ -66,3 +66,7 @@
 - „W pobliżu”: restauracje, sklepy i piekarnie bezglutenowe w Mapach Google.
 - „Kopia danych”: zapis i przywracanie z pliku.
 - Kolorowe kafelki przy przepisach bez zdjęć.
+
+## v0.14.0
+- „Czy mogę to jeść?”: wyszukiwarka produktów (tak / nie / sprawdź).
+- „Zamiast mąki”: czym zastąpić mąkę pszenną.

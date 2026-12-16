@@ -14,3 +14,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/barcode.js`: kod kreskowy (@zxing/browser 0.1.5 z SRI) + Open Food Facts (limit 15 zapytań/min). Zielony wynik tylko przy oznaczeniu „bez glutenu”.
 - `js/products.js`: zapisane produkty (localStorage `bga-prod`); zapis nie zmienia oceny z bazy.
 - `js/backup.js`: kopia danych (klucze `bga-v1`, `bga-prod`); nowy klucz w localStorage trzeba tu dopisać.
+- `js/guide.js`: słownik „Czy mogę to jeść?” i ściągawka z mąk (odpowiedzi ogólne, warto dać do przejrzenia dietetykowi).

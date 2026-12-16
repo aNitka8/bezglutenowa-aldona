@@ -74,6 +74,8 @@
         quick('🧮', 'Licznik', 'Kalorie i witaminy', '#/counter'),
         quick('📷', 'Czy to ma gluten?', 'Skanuj aparatem', '#/check'),
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
+        quick('🔎', 'Czy mogę jeść?', 'Wpisz nazwę', '#/can'),
+        quick('🌾', 'Zamiast mąki', 'Czym zastąpić pszenną', '#/flour'),
         quick('💡', 'Porady', 'Zasady diety', '#/know'),
         quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
         quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
@@ -237,6 +239,7 @@
       h('button', { class: 'btn block scanbtn', onclick: scanText }, '📷 Czytaj skład aparatem'),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj kod kreskowy'),
       h('a', { class: 'btn ghost lnk', href: '#/products' }, '⭐ Moje produkty'),
+      h('a', { class: 'btn ghost lnk', href: '#/can' }, '🔎 Czy mogę to jeść?'),
       h('p', { class: 'muted small' }, 'Aparat może się pomylić albo coś pominąć. Przy celiakii zawsze obejrzyj też etykietę i szukaj przekreślonego kłosa.'),
       h('p', { class: 'muted' }, 'Możesz też wpisać lub wkleić skład:'), ta, h('button', { class: 'btn block', onclick: run }, '🔍 Sprawdź'), out);
     if (scanned) { ta.value = scanned; scanned = ''; run(); }
@@ -285,6 +288,32 @@
       h('button', { class: 'btn block', onclick: scanCode }, '▥ Skanuj kolejny produkt'),
       section('👍 Mogę jeść', true), section('👎 Nie kupuję', false),
       h('p', { class: 'muted small' }, 'Producent może zmienić skład. Co jakiś czas sprawdź opakowanie jeszcze raz.'));
+  }
+
+  /* ===== Czy mogę to jeść? ===== */
+  var ANSWER = { ok: '✅ TAK', no: '⛔ NIE', warn: '⚠️ SPRAWDŹ' };
+  function viewCan() {
+    var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. sos sojowy, piwo, kasza…', 'aria-label': 'Nazwa produktu' }), out = h('div', { 'aria-live': 'polite' });
+    function draw() {
+      out.innerHTML = '';
+      if (WIW.plain(inp.value).length < 2) return;
+      var hits = WIW.ask(inp.value);
+      if (!hits.length) { add(out, h('section', { class: 'kcard' }, h('p', {}, 'Nie mam tego na liście. Przeczytaj skład aparatem albo zeskanuj kod.'), h('button', { class: 'btn block', onclick: scanCode }, '🔍 Sprawdź produkt'))); return; }
+      add(out, hits.map(function (x) { return h('section', { class: 'kcard' }, h('div', { class: 'verdict ' + x.kind }, ANSWER[x.kind] + ' – ' + x.name), h('p', {}, x.why)); }));
+    }
+    inp.addEventListener('input', draw);
+    var chips = h('div', { class: 'chips langs' }, ['sos sojowy', 'piwo', 'owies', 'kasza gryczana', 'wędlina', 'czekolada', 'lody', 'opłatek', 'wódka', 'drożdże'].map(function (w) {
+      return h('button', { class: 'chip', onclick: function () { inp.value = w; draw(); } }, w);
+    }));
+    put(h('h1', {}, 'Czy mogę to jeść?'), h('p', { class: 'muted' }, 'Wpisz nazwę albo dotknij przykładu.'), inp, chips, out,
+      h('p', { class: 'muted small' }, 'To ogólne odpowiedzi. O konkretnym produkcie zawsze decyduje etykieta.'));
+  }
+
+  /* ===== Zamiast mąki pszennej ===== */
+  function viewFlour() {
+    put(h('h1', {}, 'Czym zastąpić mąkę pszenną?'), h('p', { class: 'muted' }, 'Każdą mąkę i skrobię kupuj z oznaczeniem „bezglutenowa”.'),
+      findR('p3') ? h('a', { class: 'btn block lnk', href: '#/recipe/p3' }, '🥣 Przepis na domową mąkę uniwersalną') : null,
+      WIW.flours.map(function (f) { return h('section', { class: 'kcard' }, h('h2', {}, f[0]), h('p', {}, h('b', {}, f[1])), h('p', { class: 'muted' }, f[2])); }));
   }
 
   /* ===== W pobliżu ===== */
@@ -419,11 +448,11 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', know: 'know', card: 'know' };
+  var TAB = { '': 'home', plan: 'plan', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', near: 'home', backup: 'home', can: 'check', flour: 'know', know: 'know', card: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/'), v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, backup: viewBackup }[v] || viewHome)();
+    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, card: viewCard, products: viewProducts, near: viewNear, backup: viewBackup, can: viewCan, flour: viewFlour }[v] || viewHome)();
   }
   window.addEventListener('hashchange', route);
   var mb = document.getElementById('modeBtn');
