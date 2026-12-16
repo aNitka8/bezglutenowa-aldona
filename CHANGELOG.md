@@ -150,3 +150,6 @@
 
 ## v0.39.0
 - „Wiedza o jedzeniu”: ranking „Gdzie najwięcej?”, dzienne zapotrzebowanie (normy NIZP PZH 2024), duety w jedzeniu, jak nie tracić witamin.
+
+## v0.40.0
+- Przepisy: widoczna tabela „Ile daje jedna porcja” (% dziennego zapotrzebowania, kobieta / mężczyzna) zamiast zwiniętej listy witamin.
