@@ -118,3 +118,9 @@ html[data-mode="dark"] .shop .snote.warn { color: #f2c94c; }
 .sprog { margin: .6rem 0; }
 .sprog progress { display: block; width: 100%; height: 12px; margin-top: .3rem; accent-color: var(--primary); }
 .cancat h3 + .chips { padding-top: .2rem; }
+
+/* v0.22.0: mikrofon */
+.btn.mic { font-size: 1.4rem; padding: .5rem .8rem; flex: none; background: #f2b705; }
+.btn.mic.on { background: #b3341c; animation: micpulse 1s infinite alternate; }
+@keyframes micpulse { to { box-shadow: 0 0 0 7px rgba(179,52,28,.3); } }
+.addrow .inp { min-width: 0; }

@@ -222,7 +222,21 @@
         }))];
       }));
     quickBox.addEventListener('toggle', function () { shopOpen = quickBox.open; });
-    put(h('h1', {}, 'Lista zakupów'), h('div', { class: 'addrow' }, inp, h('button', { class: 'btn', onclick: addIt }, 'Dodaj')),
+    var mic = h('button', { class: 'btn mic', 'aria-label': 'Podyktuj produkty', 'aria-pressed': 'false', onclick: listen }, '🎤');
+    var heard = h('p', { class: 'muted small', 'aria-live': 'polite' }, 'Dotknij 🎤 i powiedz np. „mleko, jajka i chleb bezglutenowy”.');
+    function listen() {
+      WIW.dictate({
+        state: function (on) { mic.classList.toggle('on', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) heard.textContent = '🔴 Słucham… mów teraz.'; else if (/Słucham/.test(heard.textContent)) heard.textContent = 'Dotknij 🎤, żeby dyktować dalej.'; },
+        live: function (t) { heard.textContent = '🔴 ' + t; },
+        items: function (list) {
+          var added = list.filter(addShop);
+          toast(added.length ? 'Dodano: ' + added.join(', ') : 'To już jest na liście');
+          if (added.length && location.hash === '#/shop') redraw();
+        },
+        error: function (msg) { heard.textContent = msg; }
+      });
+    }
+    put(h('h1', {}, 'Lista zakupów'), h('div', { class: 'addrow' }, inp, mic, h('button', { class: 'btn', onclick: addIt }, 'Dodaj')), heard,
       quickBox,
       S.shop.length ? h('div', { class: 'sprog' }, h('b', {}, left ? 'Do kupienia: ' + left : '🎉 Wszystko kupione!'), h('progress', { max: S.shop.length, value: done.length, 'aria-label': 'Ile już kupione' })) :
         h('p', { class: 'muted' }, 'Lista jest pusta. Dopisz produkt, użyj „Szybko dodaj” albo weź składniki z przepisu.'),

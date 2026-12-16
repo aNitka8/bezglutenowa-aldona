@@ -91,3 +91,6 @@
 
 ## v0.21.0
 - Zakupy: działy sklepu, podpowiedzi o glutenie, „Szybko dodaj”, pasek postępu, składniki z planu, wysyłanie listy, przycisk skanera.
+
+## v0.22.0
+- Zakupy: mikrofon do dyktowania produktów.

@@ -17,3 +17,4 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/guide.js`: słownik „Czy mogę to jeść?” i ściągawka z mąk (odpowiedzi ogólne, warto dać do przejrzenia dietetykowi).
 - `js/flour.js`: dane „Zamiast mąki” (proporcje szacunkowe, niesprawdzone w kuchni).
 - `js/shop.js`: działy i uwagi o glutenie na liście zakupów (rozpoznawanie po początkach słów).
+- `js/voice.js`: dyktowanie listy zakupów (Web Speech API, pl-PL; w Chrome nagranie przetwarza usługa Google).
