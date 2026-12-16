@@ -149,3 +149,11 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .health.ok { border-color: #2f9e5b; }
 .health.wait { border-color: var(--line); }
 .health .small { font-size: .75rem; opacity: .85; }
+
+/* v0.26.0: ostrzeżenia */
+.alertbar { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; color: #fff; background: #b3361f; border-radius: 14px; padding: .7rem .9rem; margin: .6rem 0; }
+.alertbar span { font-size: .85rem; }
+.alertbar small { font-weight: 800; align-self: flex-end; color: #fff; font-size: .85rem; }
+.alert { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-left: 4px solid var(--line); padding: .35rem .6rem; margin: .5rem 0; font-size: .9rem; }
+.alert.new { border-left-color: #d9482b; }
+.alert.new small { color: #d9482b; font-weight: 800; }

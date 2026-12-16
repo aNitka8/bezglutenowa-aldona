@@ -65,9 +65,27 @@
   function showText(t) { scanned = t; if (location.hash === '#/check') viewCheck(); else location.hash = '#/check'; }
   function scanText() { WIW.scan(analyze, showText, scanCode); }
   function scanCode() { WIW.barcode(analyze, scanText, function () { if (location.hash === '#/products') viewProducts(); }); }
+  function alertBanner() {
+    var f = WIW.alerts.fresh(); if (!f.length) return null;
+    return h('a', { class: 'alertbar', href: '#/health' }, h('b', {}, '🚨 ' + f.length + ' ' + plural(f.length, 'nowe ostrzeżenie', 'nowe ostrzeżenia', 'nowych ostrzeżeń') + ' sanepidu'),
+      h('span', {}, WIW.alerts.date(f[0].date) + ': ' + WIW.alerts.short(f[0].title)), h('small', {}, 'Przeczytaj ›'));
+  }
+  function alertList() {
+    var A = WIW.alerts, fresh = A.fresh();
+    if (!A.items.length) return h('p', { class: 'muted' }, 'Nie mogę teraz pobrać listy. Sprawdź internet albo otwórz stronę sanepidu poniżej.');
+    function row(x) {
+      return h('a', { class: 'alert' + (fresh.indexOf(x) >= 0 ? ' new' : ''), href: x.url, target: '_blank', rel: 'noopener' },
+        h('small', {}, (fresh.indexOf(x) >= 0 ? 'NOWE · ' : '') + A.date(x.date)), h('span', {}, A.short(x.title)));
+    }
+    var box = h('div', {}, h('p', { class: 'muted small' }, 'Sprawdzone: ' + A.date(A.checked) + '.' + (A.stale() ? ' Uwaga: lista może być nieaktualna.' : ' Dotknij wiadomości, żeby przeczytać szczegóły.')),
+      A.items.slice(0, 5).map(row), h('details', {}, h('summary', {}, 'Starsze ostrzeżenia'), A.items.slice(5).map(row)));
+    A.read();
+    return box;
+  }
   function viewHome() {
     var list = WIW.recipes, day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(h('h1', { class: 'center' }, 'Co Aldonka dziś szykuje?'), h('p', { class: 'muted center' }, 'Smacznie, zdrowo, bezglutenowo'),
+      alertBanner(),
       h('button', { class: 'bigcheck', onclick: scanCode }, h('span', { class: 'bi' }, '🔍'), h('span', {}, h('b', {}, 'Sprawdź produkt'), h('small', {}, 'czy ma gluten?'))),
       h('div', { class: 'choices' }, WIW.cats.map(tile)),
       h('div', { class: 'quick' },
@@ -467,10 +485,10 @@
     }
     inp.addEventListener('input', draw);
     put(h('h1', {}, 'Zdrowie i wycofania'),
+      h('section', { class: 'kcard' }, h('h2', {}, '🚨 Produkty wycofane'), h('p', {}, 'Porównaj nazwę, numer partii i datę na opakowaniu.'), alertList(),
+        ext('🇵🇱 Wszystkie ostrzeżenia GIS (sanepid)', 'https://www.gov.pl/web/gis/ostrzezenia'), ext('🇪🇺 Unijny system alarmowy RASFF', 'https://webgate.ec.europa.eu/rasff-window/screen/search')),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj produkt'),
       h('p', { class: 'muted small' }, 'Po zeskanowaniu pod oceną glutenu zobaczysz część „Zdrowie”.'),
-      h('section', { class: 'kcard' }, h('h2', {}, '🚨 Produkty wycofane'), h('p', {}, 'Aktualne ostrzeżenia są na stronach urzędowych. Porównaj nazwę, numer partii i datę na opakowaniu.'),
-        ext('🇵🇱 Ostrzeżenia GIS (sanepid)', 'https://www.gov.pl/web/gis/ostrzezenia'), ext('🇪🇺 Unijny system alarmowy RASFF', 'https://webgate.ec.europa.eu/rasff-window/screen/search')),
       h('section', { class: 'kcard' }, h('h2', {}, '🧪 Dodatki, na które warto uważać'), inp, out),
       h('section', { class: 'kcard' }, h('h2', {}, 'Czego skan nie sprawdzi'), h('ul', {}, ['Ile metali ciężkich, pestycydów czy pleśni jest w tej konkretnej paczce.', 'Czy ta partia została wycofana. Sprawdź na stronie GIS.', 'Produktów, których nie ma w bazie. Wtedy użyj „Czytaj skład”.'].map(function (x) { return h('li', {}, x); }))),
       h('p', { class: 'muted small' }, 'Dozwolone dodatki mają ustalone bezpieczne ilości. Uwaga przy nich to zachęta do umiaru, nie dowód, że produkt szkodzi.'));
@@ -691,5 +709,10 @@
   var mb = document.getElementById('modeBtn');
   mb.onclick = function () { S.mode = S.mode === 'dark' ? 'light' : 'dark'; save(); applyMode(); };
   applyMode(); route();
+  function loadAlerts() { WIW.alerts.load(function () { var v = location.hash.replace(/^#\/?/, ''); if (v === '' || v === 'health') route(); }); }
+  if (location.protocol.indexOf('http') === 0) {
+    loadAlerts();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAlerts(); });
+  }
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

@@ -19,4 +19,5 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 - `js/shop.js`: działy i uwagi o glutenie na liście zakupów (rozpoznawanie po początkach słów).
 - `js/voice.js`: dyktowanie listy zakupów (Web Speech API, pl-PL; w Chrome nagranie przetwarza usługa Google).
 - `js/tracker.js`: wartości z Open Food Facts dla licznika i kalkulator celów (Mifflin–St Jeor, tylko dorośli).
-- `js/health.js`: ocena zdrowotna ze składu (lista dodatków w `WIW.additives`). Ostrożne sformułowania; to przesiew, nie badanie. Wycofań nie sprawdza automatycznie (tylko odnośniki).
+- `js/health.js`: ocena zdrowotna ze składu (lista dodatków w `WIW.additives`). Ostrożne sformułowania; to przesiew, nie badanie. Nie porównuje produktów z listą wycofanych.
+- `js/alerts.js` + `gis.json`: ostrzeżenia GIS; automat niewłączony (brak uprawnienia `workflow` w gh). Po zgodzie Anity: przenieś `tools/gis-workflow.yml` do `.github/workflows/gis.yml`, uruchom ręcznie i sprawdź; potem przed każdym pushem `git pull --rebase`. Do tego czasu odświeżaj `node tools/gis.mjs`.
